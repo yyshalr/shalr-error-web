@@ -118,7 +118,7 @@ h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; lett
   --heading: calc(var(--body) * 1.6);
 }
 .sheet + .sheet { border-top: 1px solid var(--line); }
-.sheet-body { min-height: 0; overflow-y: auto; padding-block: clamp(1.5rem, 8dvh, 5rem) clamp(1.5rem, 10dvh, 6rem); }
+.sheet-body { min-height: 0; overflow-y: auto; padding-block: clamp(1.5rem, 8dvh, 5rem); }
 .incidents .sheet-body { padding-block-end: 0; }
 .section-head h2 { font-size: var(--heading); line-height: 1.2; letter-spacing: -.035em; }
 .section-head p { margin-top: .35em; color: var(--muted); font-size: var(--small); line-height: 1.6; }
@@ -142,7 +142,8 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 .incident-grid h3 { grid-area: title; align-self: start; }
 .incident-grid article > p:last-child { grid-area: summary; color: var(--muted); font-size: var(--small); line-height: 1.65; }
 .record-meta, .record-stamp, .record-count { font-size: var(--small); }
-.record-meta { grid-area: meta; place-self: end start; padding: .1em .55em; color: #5c6c61; border-radius: .4em; background: #f1f4f1; }
+.record-meta { grid-area: meta; place-self: end start; display: flex; flex-wrap: wrap; gap: .4em; color: #5c6c61; }
+.record-meta span { padding: .1em .55em; border-radius: 99px; background: #f1f4f1; white-space: nowrap; }
 .record-stamp { grid-area: stamp; padding-top: .17em; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .list-foot { justify-content: space-between; margin-top: 1.2rem; }
 .record-count { color: var(--muted); }
@@ -151,30 +152,35 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 .more[aria-expanded="true"]::after { content: "−"; }
 .more:hover { background: #e3ebe4; }
 
-.about .sheet-body { display: flex; flex-direction: column; flex: 1; }
-.about-columns {
-  flex: 1 0 auto;
+.about .sheet-body {
+  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
-  gap: 6%;
-  align-items: center;
-  margin-top: clamp(2rem, 6dvh, 4rem);
+  grid-template-rows: minmax(max-content, 1fr) auto minmax(0, 1fr);
 }
-.about-columns > img { width: min(100%, 21rem); height: auto; justify-self: center; }
+.about .section-head { align-self: start; padding-bottom: 1.25rem; }
+.about-columns {
+  display: grid;
+  grid-template-columns: min(25%, 20rem) min(52%, 31em);
+  justify-content: center;
+  gap: min(15cqw, 12rem);
+  align-items: center;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  /* The lead and signature leave slightly more space above their visible glyphs. */
+  margin-block-end: .2em;
+}
+.about-columns > img { width: 100%; height: auto; justify-self: center; }
 .about-copy {
   display: flex;
   flex-direction: column;
   gap: clamp(1.25rem, 2vw, 2rem);
-  max-width: 31em;
   color: #505552;
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
   line-height: 1.8;
 }
 .about-lead { font-size: clamp(1.3rem, 2.2vw, 2.125rem); font-weight: 700; line-height: 1.45; color: #252b28; }
 .about-copy p + p { margin-top: .4em; }
 .about-closing { border-top: 1px solid #d2d7d3; padding-top: 1em; }
 .about-closing strong { color: #343b37; }
-.signature { font-size: .85em; text-align: right; color: #666e69; }
+.signature { font-size: .85em; font-weight: 700; text-align: right; color: #666e69; }
 
 @media (max-width: 43rem) {
   .hero { --cover-inset: var(--gutter); --cover-edge: .35rem; }
@@ -185,7 +191,7 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
   .filter-strip button { padding: .5em .6em; }
   .incident-grid article { grid-template-columns: 23% minmax(0, 1fr); grid-template-areas: "image title" "image summary" "stamp meta"; gap: .35rem .75rem; padding-block: .85rem; }
   .record-stamp { padding-top: 0; }
-  .about-columns { grid-template-columns: 1fr; align-content: center; gap: 1.25rem; margin-top: 1.25rem; }
+  .about-columns { grid-template-columns: 1fr; gap: 1.25rem; margin-block-end: 0; }
   .about-columns > img { width: clamp(6rem, 18dvh, 10rem); }
 }
 @media (max-width: 23rem) {
@@ -193,4 +199,10 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
   .filter-strip .sort { margin-left: 0; }
   .about-columns > img { width: 6rem; }
   .about-lead { font-size: 1.125rem; }
+}
+@media (max-width: 23rem) and (max-height: 42rem) {
+  .about .sheet-body { padding-block: 1rem; }
+  .about .section-head { padding-bottom: .5rem; }
+  .about-columns { gap: .75rem; }
+  .about-columns > img { width: 5rem; }
 }
