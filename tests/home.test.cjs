@@ -19,8 +19,8 @@ test("incident panels reveal their records on hover, focus and touch", async () 
   const gallery = desktop.locator("#incident-list");
   const panels = gallery.locator("article");
   const buttons = gallery.getByRole("button");
-  assert.equal(await panels.count(), 4);
-  assert.equal(await buttons.count(), 4);
+  assert.equal(await panels.count(), 5);
+  assert.equal(await buttons.count(), 5);
   const hovered = buttons.nth(1);
   assert.equal(await hovered.getAttribute("aria-expanded"), "false");
   await hovered.hover();
@@ -45,6 +45,61 @@ test("incident panels reveal their records on hover, focus and touch", async () 
     assert.match(await detail.innerText(), /\p{Script=Han}/u);
   }
   await mobile.close();
+});
+
+test("the gallery shows one page control for every five records and keeps keyboard navigation on the current page", async () => {
+  for (const count of [1, 5, 7]) {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    await page.addInitScript(count => {
+      // Supply records after parsing the markup and before the deferred homepage script.
+      document.addEventListener("readystatechange", () => {
+        if (document.readyState !== "interactive") return;
+        const gallery = document.querySelector("#incident-list");
+        const sample = gallery.firstElementChild.outerHTML;
+        gallery.innerHTML = Array.from({ length: count }, (_, i) =>
+          sample.replace(/\b(id|aria-labelledby|aria-controls)="([^"]+)"/g, `$1="$2-${i}"`)
+        ).join("");
+      });
+    }, count);
+    await page.goto(entry);
+    const gallery = page.locator("#incident-list");
+    const panels = gallery.locator("article:visible");
+    const buttons = gallery.getByRole("button");
+    const dots = page.locator(".gallery-pages button");
+    const currentDot = page.locator('.gallery-pages button[aria-current="page"]');
+    const more = page.locator(".more-incidents");
+    const pageCount = Math.ceil(count / 5);
+    assert.equal(await dots.count(), pageCount);
+    assert.equal(await more.isEnabled(), pageCount > 1);
+    const recordIds = () => buttons.evaluateAll(els => els.map(el => el.getAttribute("aria-controls")));
+    const firstPage = await recordIds();
+    const visited = [];
+    for (let i = 0; i < pageCount; i++) {
+      if (i > 0) await more.click();
+      const expected = Math.min(5, count - i * 5);
+      assert.equal(await panels.count(), expected);
+      assert.equal(await buttons.count(), expected);
+      assert.equal(await currentDot.count(), 1);
+      assert.equal(await dots.nth(i).getAttribute("aria-current"), "page");
+      visited.push(...await recordIds());
+      await buttons.last().focus();
+      await page.keyboard.press("ArrowRight");
+      assert.ok(await buttons.first().evaluate(el => el === document.activeElement));
+      await page.keyboard.press("ArrowLeft");
+      assert.ok(await buttons.last().evaluate(el => el === document.activeElement));
+    }
+    assert.equal(new Set(visited).size, count);
+    if (pageCount > 1) {
+      await dots.first().click();
+      assert.equal(await dots.first().getAttribute("aria-current"), "page");
+      assert.equal(await currentDot.count(), 1);
+      assert.deepEqual(await recordIds(), firstPage);
+    }
+    if (count === 1) {
+      assert.ok((await panels.first().boundingBox()).width > (await gallery.boundingBox()).width * .9);
+    }
+    await page.close();
+  }
 });
 
 test("the homepage contains just the cover, incident list and about section", async () => {

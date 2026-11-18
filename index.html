@@ -49,14 +49,14 @@
           <h2 id="incidents-title">事故现场</h2>
           <p>那些看起来不太顺利，后来值得留档的片刻。</p>
         </header>
-        <div class="filter-strip" role="group" aria-label="分类和排序（暂未启用）">
+        <div class="filter-strip" role="group" aria-label="事故分类与更多记录">
           <button class="selected" type="button" disabled>全部</button>
           <button type="button" disabled>小Linux</button>
           <button type="button" disabled>Live2D</button>
           <button type="button" disabled>网站/前端</button>
           <button type="button" disabled>硬件拆解</button>
           <button type="button" disabled>其他</button>
-          <button class="sort" type="button" disabled>最新发布 <span aria-hidden="true"></span></button>
+          <button class="more-incidents" type="button" aria-controls="incident-list" disabled>点击查看更多</button>
         </div>
         <div class="accordion-gallery" id="incident-list" role="region" aria-label="事故记录">
           <article class="gallery-panel">
@@ -115,7 +115,22 @@
               </div>
             </div>
           </article>
+          <article class="gallery-panel">
+            <img src="assets/images/restore.webp" alt="散开的白色方块与承板正在回到原位" width="960" height="540" loading="lazy">
+            <button class="gallery-toggle" type="button" aria-labelledby="restore-title" aria-controls="restore-detail" hidden></button>
+            <div class="gallery-caption">
+              <h3 id="restore-title">回车之后，碎片归位</h3>
+              <div id="restore-detail">
+                <p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#动态影像</span> <span>#V1分镜</span></p>
+                  <span class="record-stamp">00:17</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
+        <div class="gallery-pages" role="group" aria-label="事故记录分页" hidden></div>
       </div>
     </section>
 
