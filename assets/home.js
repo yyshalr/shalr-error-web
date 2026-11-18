@@ -15,7 +15,6 @@ function openPanel(index) {
     const active = i === index;
     const distance = index - i;
     panel.classList.toggle("is-open", active);
-    panel.style.setProperty("--tilt", Math.sign(distance) * 8 + "deg");
     panel.style.setProperty("--drift", Math.max(-1.5, Math.min(1.5, distance)) * 3 + "%");
     panelButtons[i].setAttribute("aria-expanded", String(active));
     panel.querySelector(".gallery-caption").setAttribute("aria-hidden", String(!active));
@@ -41,6 +40,10 @@ incidentList.classList.add("is-ready");
 
 const film = document.querySelector("#film");
 const sound = document.querySelector(".sound");
+const soundPath = sound.querySelector(".sound-state");
+const mutedShape = soundPath.getAttribute("d");
+const audibleShape = "M16 9Q19 12 16 15M18 6Q24 12 18 18";
+const soundIcon = Morphicons.createMorph(soundPath, film.muted ? mutedShape : audibleShape, { reducedMotion: "user" });
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function respectMotionPreference() {
@@ -56,7 +59,7 @@ function updateSound() {
   const label = film.muted ? "开启声音" : "静音";
   sound.setAttribute("aria-label", label);
   sound.title = label;
-  sound.classList.toggle("audible", !film.muted);
+  soundIcon.morphTo(film.muted ? mutedShape : audibleShape);
 }
 sound.addEventListener("click", () => {
   film.muted = !film.muted;

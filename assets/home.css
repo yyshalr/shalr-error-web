@@ -108,8 +108,6 @@ h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; lett
 .sound { place-self: end start; margin: 0 0 var(--cover-edge) var(--cover-inset); border: 0; background: transparent; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
 .sound:hover { background: #34473a; }
 .sound svg { width: 1rem; height: 1rem; }
-.sound-mark, .audible .mute-mark { display: none; }
-.audible .sound-mark { display: inline; }
 
 .sheet {
   display: flex;
@@ -136,14 +134,13 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 .filter-strip .sort span { display: inline-block; width: .44em; height: .44em; margin: 0 .1em .2em; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 /* React Bits Accordion Gallery, adapted for the local homepage. */
 .accordion-gallery {
-  --gallery-height: clamp(19rem, 52dvh, 460px);
+  --gallery-height: clamp(19rem, 64dvh, 38rem);
   --gallery-gap: 10px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   display: flex;
   height: var(--gallery-height);
   padding: 3px min(.75cqw, .75rem) 6px;
   gap: var(--gallery-gap);
-  perspective: 1400px;
 }
 .gallery-panel {
   position: relative;
@@ -155,7 +152,6 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
   color: white;
   background: #202720;
   box-shadow: 0 10px 30px -18px #0009;
-  transform: rotateY(var(--tilt, 0deg));
 }
 .gallery-panel.is-open { flex-grow: var(--open-grow); }
 .gallery-panel > img {
@@ -198,18 +194,16 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 .record-meta span { padding: .05em .6em; border: 1px solid #ffffff5c; border-radius: 99px; background: #18221c80; white-space: nowrap; }
 .record-stamp { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-panel { transition: flex-grow .6s var(--ease-out), transform .6s var(--ease-out); }
+  .gallery-panel { transition: flex-grow .6s var(--ease-out); }
   .gallery-panel > img { transition: transform .6s var(--ease-out), filter .6s var(--ease-out); }
   .gallery-caption { transition: opacity .25s, transform .4s var(--ease-out); }
   .is-open .gallery-caption { transition-delay: .12s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery-panel { transform: none; }
   .gallery-panel > img { transform: translate(-50%, -50%); }
 }
 @media (max-width: 40rem) {
-  .accordion-gallery { --gallery-height: clamp(24rem, 64dvh, 35rem); flex-direction: column; padding: 0; perspective: none; }
-  .gallery-panel { transform: none; }
+  .accordion-gallery { --gallery-height: clamp(24rem, 64dvh, 35rem); flex-direction: column; padding: 0; }
   .gallery-panel > img { width: 100%; height: max(100%, calc((var(--gallery-height) - 30px) * .635)); transform: translate(-50%, -50%); }
 }
 .accordion-gallery:not(.is-ready) { display: grid; height: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }

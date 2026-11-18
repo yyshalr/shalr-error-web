@@ -87,10 +87,13 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
   const film = page.locator("video");
   await page.waitForFunction(() => document.querySelector("video").currentTime > 0);
   assert.deepEqual(await film.evaluate(v => [v.paused, v.muted, v.loop, v.controls]), [false, true, true, false]);
+  const mutedPath = await hero.locator(".sound-state").getAttribute("d");
   await page.getByRole("button", { name: "开启声音" }).click();
   assert.equal(await film.evaluate(v => v.muted), false);
+  await page.waitForFunction(d => document.querySelector(".sound-state").getAttribute("d") !== d, mutedPath);
   await page.getByRole("button", { name: "静音" }).click();
   assert.equal(await film.evaluate(v => v.muted), true);
+  await page.waitForFunction(d => document.querySelector(".sound-state").getAttribute("d") === d, mutedPath);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   assert.deepEqual(await film.evaluate(v => [v.paused, v.muted]), [true, true]);
@@ -139,6 +142,8 @@ test("the cover stays centered, with full-height sections and balanced desktop m
         center: [center.x + center.width / 2, center.y + center.height / 2],
         align: getComputedStyle(copy).textAlign,
         background: getComputedStyle(document.body).backgroundColor,
+        parallelPanels: Array.from(document.querySelectorAll(".gallery-panel")).every(el => getComputedStyle(el).transform === "none"),
+        galleryBottomGap: document.querySelector("#about").getBoundingClientRect().top - document.querySelector("#incident-list").getBoundingClientRect().bottom,
         margins: Array.from(document.querySelectorAll(".sheet-body"), el => {
           const bounds = el.getBoundingClientRect();
           return [bounds.left / innerWidth, (innerWidth - bounds.right) / innerWidth];
@@ -153,7 +158,9 @@ test("the cover stays centered, with full-height sections and balanced desktop m
     assert.ok(Math.abs(layout.center[1] - height / 2) <= 1);
     assert.equal(layout.align, "center");
     assert.equal(layout.background, "rgb(250, 250, 250)");
+    assert.equal(layout.parallelPanels, true);
     if (width >= 1000) {
+      assert.ok(layout.galleryBottomGap > 0 && layout.galleryBottomGap < height * .15);
       assert.equal(layout.margins.length, 2);
       for (const [left, right] of layout.margins) {
         assert.ok(Math.abs(left - .1) <= .01 && Math.abs(right - .1) <= .01,
