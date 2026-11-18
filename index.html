@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="error.shalr 实验档案，收录奇思妙想实验室里的失误、意外和偶尔成功的修复。">
+  <title>error.shalr · 奇思妙想实验室</title>
+  <link rel="icon" href="Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/home.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#incidents">跳至事故现场</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="error.shalr 首页">
+        <img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50">
+        <span lang="en">error.shalr</span>
+      </a>
+      <nav aria-label="页内导航">
+        <a href="#incidents">事故现场</a>
+        <a href="#chains">连锁反应</a>
+        <a href="#about">关于本系统</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="status-title">
+      <div class="wrap hero-inner">
+        <div class="status-copy">
+          <p class="status-label" lang="en"><i aria-hidden="true"></i>System status</p>
+          <h1 id="status-title" lang="en">Everything<br> is fine<span>.</span></h1>
+          <p class="status-note">所有已知问题均已解决。</p>
+          <a class="archive-link" href="#incidents">查阅事故记录 <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="film">
+          <video id="film" width="1920" height="1080" autoplay muted playsinline loop controls
+                 poster="assets/images/hero-poster.webp" aria-label="一次成功的修复，V1 实验短片">
+            <source src="Material/error-shalr-V1-sfx.mp4" type="video/mp4">
+            <a href="Material/error-shalr-V1-sfx.mp4">打开 V1 短片</a>
+          </video>
+          <figcaption class="film-bar">
+            <span class="film-name"><span class="film-version">V1</span>一次成功的修复</span>
+            <div class="player" hidden>
+              <span class="time" aria-hidden="true">00:00 / 00:21</span>
+              <button class="icon-button sound" type="button" aria-label="开启声音" title="开启声音">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 9h4l5-4v14l-5-4H4z"/>
+                  <path class="mute-mark" d="m17 10 4 4m0-4-4 4"/>
+                  <path class="sound-mark" d="M16 9q3 3 0 6m2-9q6 6 0 12"/>
+                </svg>
+              </button>
+              <button class="icon-button playback" type="button" aria-label="播放影片" title="播放影片">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="play-mark" d="m7 4 12 8-12 8z"/>
+                  <path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+                </svg>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap incidents section" id="incidents" aria-labelledby="incidents-title">
+      <div class="section-head">
+        <div>
+          <h2 id="incidents-title">事故现场</h2>
+          <p>那些看起来不太顺利，后来值得留档的片刻。</p>
+        </div>
+        <span class="record-count" aria-hidden="true" hidden></span>
+      </div>
+      <div class="incident-grid" id="incident-list">
+        <article>
+          <img src="assets/images/terminal.webp" alt="白色方块上方，终端正等待输入密码" width="640" height="360" loading="lazy">
+          <p class="record-meta">动态影像 <span>/</span> V1 分镜</p>
+          <h3>K17 卡在了半空</h3>
+          <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
+        </article>
+        <article>
+          <img src="assets/images/fracture.webp" alt="桌面窗口里，反应堆的承板和白色方块散落一地" width="640" height="360" loading="lazy">
+          <p class="record-meta">动态影像 <span>/</span> V1 分镜</p>
+          <h3>只把升程加了两毫米</h3>
+          <p>保存，热更新，方块重新升起。片刻之后，一整排承板开始松动。</p>
+        </article>
+        <article>
+          <img src="assets/images/forest.webp" alt="林间树影下的人物与猫" width="640" height="360" loading="lazy">
+          <p class="record-meta">画面实验 <span>/</span> 示例记录</p>
+          <h3>树影比风早到了一帧</h3>
+          <p>试着把风声往前挪一点。对齐第一片叶子时，才发现猫已经醒了。</p>
+        </article>
+        <article>
+          <img src="assets/images/standby.webp" alt="趴在桌边的蓝眼角色与像素小装置" width="640" height="360" loading="lazy">
+          <p class="record-meta">循环实验 <span>/</span> 示例记录</p>
+          <h3>待机画面里，谁眨了两次眼？</h3>
+          <p>把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。</p>
+        </article>
+      </div>
+      <button class="more" type="button" aria-controls="incident-list" aria-expanded="false" hidden>点击查看更多</button>
+    </section>
+
+    <section class="chains" id="chains" aria-labelledby="chains-title">
+      <div class="wrap split section">
+        <div class="chain-heading">
+          <h2 id="chains-title">连锁反应</h2>
+          <p>沿着同一个实验，看看第一处改动最后落到了哪里。</p>
+        </div>
+        <div id="chain-preview">
+          <div class="chain">
+            <p class="chain-name">一次成功的修复 <span>V1 影像分镜</span></p>
+            <ol class="timeline" id="film-chain">
+              <li><span>00:02</span><div><h3>发现 K17 停滞</h3><p>镜头折返。邻近方块仍在运动，K17 独自悬在原地。</p></div></li>
+              <li><span>00:08</span><div><h3>修正升程</h3><p>把参数从 0 调到 2.0，保存文件，回到反应堆观察。</p></div></li>
+              <li><span>00:11</span><div><h3>六次冲击</h3><p>板缝逐次张开，标注脱落，支架也被掀离了原位。</p></div></li>
+              <li><span>00:17</span><div><h3>恢复现场</h3><p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p></div></li>
+            </ol>
+          </div>
+          <div class="chain" hidden>
+            <p class="chain-name">待机画面的接缝 <span>示例实验</span></p>
+            <ol class="timeline" id="loop-chain">
+              <li><span>观察</span><div><h3>眨眼挤在接缝上</h3><p>单看一遍很自然，循环两遍后，角色像是在发暗号。</p></div></li>
+              <li><span>定位</span><div><h3>把首尾并排</h3><p>尾帧保留了一次闭眼，下一轮开头又紧跟着一次。</p></div></li>
+              <li><span>调整</span><div><h3>留出半拍</h3><p>移动第二次眨眼，给循环的接缝留出一段安静的待机。</p></div></li>
+              <li><span>复看</span><div><h3>连续播放三遍</h3><p>遮住进度条，再看一眼能不能猜出画面从哪里重来。</p></div></li>
+            </ol>
+          </div>
+          <button class="more" type="button" aria-controls="chain-preview" aria-expanded="false" hidden>点击查看更多</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split section about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">关于本系统</h2>
+      <div>
+        <p>这里是 <span lang="en">error.shalr</span>，奇思妙想实验室的事故档案。</p>
+        <p>我们把实验里的失误、绕过的弯路和意外发现留在这里。有时修好一个问题，刚好够写下一篇。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>error.shalr <span class="footer-slash">/</span> 奇思妙想实验室</span>
+    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
