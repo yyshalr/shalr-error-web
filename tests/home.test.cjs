@@ -142,6 +142,14 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
   const film = page.locator("video");
   await page.waitForFunction(() => document.querySelector("video").currentTime > 0);
   assert.deepEqual(await film.evaluate(v => [v.paused, v.muted, v.loop, v.controls]), [false, true, true, false]);
+  const contextMenu = page.evaluate(() => new Promise(resolve => {
+    window.addEventListener("contextmenu", event => resolve({
+      onBackground: event.target.closest(".hero") !== null && !event.target.closest("video, a, button, img"),
+      defaultPrevented: event.defaultPrevented,
+    }), { once: true });
+  }));
+  await page.mouse.click(310, 300, { button: "right" });
+  assert.deepEqual(await contextMenu, { onBackground: true, defaultPrevented: false });
   const mutedPath = await hero.locator(".sound-state").getAttribute("d");
   await page.getByRole("button", { name: "开启声音" }).click();
   assert.equal(await film.evaluate(v => v.muted), false);
