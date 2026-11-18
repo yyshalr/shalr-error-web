@@ -10,37 +10,56 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
-test("the incident preview folds only when records do not fit, preserving their order", async () => {
-  const desktop = { width: 1621, height: 883 };
-  const short = { width: desktop.width, height: 530 };
-  const page = await browser.newPage({ viewport: desktop });
+test("the incident card rail shows three desktop cards and pages through every record", async () => {
+  const page = await browser.newPage({ viewport: { width: 1621, height: 883 }, reducedMotion: "reduce" });
+  // Move the original first card to the end to exercise native scroll snap after shuffling.
+  await page.addInitScript(() => { Math.random = () => 0; });
   await page.goto(entry);
-  await page.evaluate(() => document.fonts.ready);
   await page.locator(".archive-link").click();
   assert.equal(new URL(page.url()).hash, "#incidents");
-  const button = page.locator(".incidents .more");
-  const items = page.locator("#" + await button.getAttribute("aria-controls")).locator(":scope > *:visible");
-  assert.ok(await button.isHidden());
-  const all = await items.allTextContents();
-  assert.equal(all.length, 4);
-  const section = await page.locator("#incidents").boundingBox();
-  const last = await items.last().boundingBox();
-  assert.ok(last.y + last.height <= section.y + section.height + 1);
 
-  await page.setViewportSize(short);
-  await button.waitFor({ state: "visible" });
-  const preview = await items.allTextContents();
-  assert.ok(preview.length > 0 && preview.length < all.length);
-  assert.deepEqual(preview, all.slice(0, preview.length));
-  await button.click();
-  assert.deepEqual(await items.allTextContents(), all);
-  await page.locator("#about h2").scrollIntoViewIfNeeded();
-  await button.click();
-  assert.deepEqual(await items.allTextContents(), preview);
+  const row = page.locator(".incident-row");
+  const button = row.getByRole("button", { name: /[\p{L}]/u });
+  const list = row.locator("#incident-list");
+  const cards = list.locator("article");
+  assert.equal(await cards.count(), 4);
+  assert.doesNotMatch(await button.innerText(), /[\p{L}\p{N}]/u);
+  const rowBox = await row.boundingBox();
+  const listBox = await list.boundingBox();
+  const cardBox = await cards.first().boundingBox();
+  assert.ok(Math.abs(listBox.width / rowBox.width - .96) < .01);
+  assert.ok(Math.abs(cardBox.width / rowBox.width - .32) < .015);
+  assert.ok((await button.boundingBox()).x >= listBox.x + listBox.width - 1);
 
+  function expectWindow(first, count) {
+    return page.waitForFunction(([first, count]) => {
+      const list = document.querySelector("#incident-list");
+      const frame = list.getBoundingClientRect();
+      const cards = Array.from(list.querySelectorAll("article"));
+      const visible = cards.filter(card => {
+        const box = card.getBoundingClientRect();
+        return box.width > 0 && box.left >= frame.left - 1 && box.right <= frame.right + 1;
+      });
+      return visible.length === count && visible[0] === cards[first];
+    }, [first, count]);
+  }
+
+  await expectWindow(0, 3);
+  await button.click();
+  await expectWindow(1, 3);
+  await button.click();
+  await expectWindow(0, 3);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectWindow(0, 1);
+  for (let index = 1; index < 4; index++) {
+    await button.click();
+    await expectWindow(index, 1);
+  }
+  await cards.last().evaluate(card => card.remove());
   await page.setViewportSize({ width: 1460, height: 788 });
   await button.waitFor({ state: "hidden" });
-  assert.deepEqual(await items.allTextContents(), all);
+  await expectWindow(0, 3);
   await page.close();
 });
 
