@@ -13,21 +13,42 @@ after(async () => { await browser?.close(); });
 test("both previews keep their order through expansion and navigation", async () => {
   const page = await browser.newPage();
   await page.goto(entry);
-  for (const selector of [".incidents .more", "#chain-preview .more"]) {
+  for (const [selector, initialCount] of [[".incidents .more", 3], ["#chain-preview .more", 4]]) {
     const button = page.locator(selector);
     const items = page.locator("#" + await button.getAttribute("aria-controls")).locator(":scope > *:visible");
     const preview = await items.allTextContents();
-    assert.equal(preview.length, 2);
+    assert.equal(preview.length, initialCount);
     await button.click();
     const expanded = await items.allTextContents();
     assert.ok(expanded.length > preview.length);
     assert.deepEqual(expanded.slice(0, preview.length), preview);
-    await page.locator('nav a[href="#about"]').click();
+    await page.locator('#incidents nav a[href="#about"]').click();
     await button.click();
     assert.deepEqual(await items.allTextContents(), preview);
     await button.click();
     assert.deepEqual(await items.allTextContents(), expanded);
   }
+  await page.close();
+});
+
+test("the four reference sections keep navigation and display-only controls distinct", async () => {
+  const page = await browser.newPage();
+  await page.goto(entry);
+  assert.deepEqual(await page.locator("main > section h1, main > section h2").allTextContents(),
+    ["Everything is fine.", "事故现场", "连锁反应", "关于本系统"]);
+  for (const id of ["incidents", "chains", "about"]) {
+    const nav = page.locator("#" + id + " nav");
+    assert.equal(await nav.locator("[aria-current]").getAttribute("href"), "#" + id);
+    assert.ok(await nav.locator(".search").isDisabled());
+  }
+  assert.equal(await page.locator(".filter-strip button:disabled").count(), 7);
+  assert.equal(await page.locator(".filter-strip button:enabled").count(), 0);
+  const botanical = page.locator(".about-columns img");
+  await botanical.scrollIntoViewIfNeeded();
+  assert.ok(await botanical.evaluate(async img => {
+    await img.decode();
+    return img.naturalWidth > 0;
+  }));
   await page.close();
 });
 

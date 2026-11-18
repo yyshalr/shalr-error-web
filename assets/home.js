@@ -6,9 +6,8 @@ for (let i = incidents.length - 1; i > 0; i--) {
 }
 incidentList.append(...incidents);
 
-function initPreview(list, button, count) {
+function initPreview(list, button, limit, count) {
   const items = Array.from(list.children);
-  const limit = 2;
   function show(expanded) {
     items.forEach((item, index) => { item.hidden = !expanded && index >= limit; });
     button.setAttribute("aria-expanded", String(expanded));
@@ -24,14 +23,14 @@ function initPreview(list, button, count) {
   button.addEventListener("click", () => show(button.getAttribute("aria-expanded") === "false"));
 }
 
-initPreview(incidentList, document.querySelector(".incidents .more"), document.querySelector(".record-count"));
+initPreview(incidentList, document.querySelector(".incidents .more"), 3, document.querySelector(".record-count"));
 const chains = document.querySelectorAll(".chain");
 const selected = Math.floor(Math.random() * chains.length);
 chains.forEach((chain, index) => { chain.hidden = index !== selected; });
 const timeline = chains[selected].querySelector("ol");
 const chainButton = document.querySelector("#chain-preview .more");
 chainButton.setAttribute("aria-controls", timeline.id);
-initPreview(timeline, chainButton);
+initPreview(timeline, chainButton, 4);
 
 const film = document.querySelector("#film");
 const player = document.querySelector(".player");
