@@ -18,50 +18,39 @@
         <a class="brand" href="#top" aria-label="error.shalr 首页">
           <img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50">
         </a>
-        <p class="status-label" lang="en"><i aria-hidden="true"></i>All systems operational</p>
+        <p class="status-label"><i aria-hidden="true"></i>所有系统运行正常</p>
       </header>
       <div class="status-copy">
-        <p class="cover-kicker" lang="en">Official system status</p>
-        <h1 id="status-title" lang="en">Everything is fine.</h1>
-        <p class="status-note" lang="en">We have successfully resolved all known issues.</p>
+        <p class="cover-kicker">官方系统状态</p>
+        <h1 id="status-title">一切正常。</h1>
+        <p class="status-note">所有已知问题均已解决。</p>
       </div>
       <figure class="film">
-        <video id="film" width="1920" height="1080" autoplay muted playsinline loop controls
+        <video id="film" width="1920" height="1080" autoplay muted playsinline loop
                poster="assets/images/hero-poster.webp" aria-label="一次成功的修复，V1 实验短片">
           <source src="Material/error-shalr-V1-sfx.mp4" type="video/mp4">
           <a href="Material/error-shalr-V1-sfx.mp4">打开 V1 短片</a>
         </video>
-        <figcaption class="film-bar">
-          <span class="film-name">V1 · 一次成功的修复</span>
-          <div class="player" hidden>
-            <span class="time" aria-hidden="true">00:00 / 00:21</span>
-            <button class="icon-button sound" type="button" aria-label="开启声音" title="开启声音">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 9h4l5-4v14l-5-4H4z"/>
-                <path class="mute-mark" d="m17 10 4 4m0-4-4 4"/>
-                <path class="sound-mark" d="M16 9q3 3 0 6m2-9q6 6 0 12"/>
-              </svg>
-            </button>
-            <button class="icon-button playback" type="button" aria-label="播放影片" title="播放影片">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path class="play-mark" d="m7 4 12 8-12 8z"/>
-                <path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
-              </svg>
-            </button>
-          </div>
-        </figcaption>
       </figure>
-      <a class="archive-link" href="#incidents" lang="en" aria-label="查阅事故记录">Incident archive <span aria-hidden="true">↗</span></a>
+      <button class="sound" type="button" aria-controls="film" aria-label="开启声音" title="开启声音" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z"/>
+          <path class="mute-mark" d="m17 10 4 4m0-4-4 4"/>
+          <path class="sound-mark" d="M16 9q3 3 0 6m2-9q6 6 0 12"/>
+        </svg>
+      </button>
+      <a class="archive-link" href="#incidents">事故档案 <span aria-hidden="true">↗</span></a>
     </section>
 
+    <nav class="section-nav" aria-label="首页章节导航">
+      <a class="site-name" href="#top" aria-label="error.shalr 首页"><img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50"></a>
+      <a href="#incidents" aria-current="location">事故现场</a>
+      <a href="#chains">连锁反应</a>
+      <a href="#about">关于本系统</a>
+      <button class="search" type="button" disabled aria-label="搜索（暂未启用）"><span aria-hidden="true"></span></button>
+    </nav>
+
     <section class="sheet incidents" id="incidents" aria-labelledby="incidents-title">
-      <nav class="section-nav" aria-label="事故现场章节导航">
-        <a class="site-name" href="#top" aria-label="error.shalr 首页"><img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50"></a>
-        <a href="#incidents" aria-current="location">事故现场</a>
-        <a href="#chains">连锁反应</a>
-        <a href="#about">关于本系统</a>
-        <button class="search" type="button" disabled aria-label="搜索（暂未启用）"><span aria-hidden="true"></span></button>
-      </nav>
       <div class="sheet-body">
         <header class="section-head">
           <h2 id="incidents-title">事故现场</h2>
@@ -114,13 +103,6 @@
     </section>
 
     <section class="sheet chains" id="chains" aria-labelledby="chains-title">
-      <nav class="section-nav" aria-label="连锁反应章节导航">
-        <a class="site-name" href="#top" aria-label="error.shalr 首页"><img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50"></a>
-        <a href="#incidents">事故现场</a>
-        <a href="#chains" aria-current="location">连锁反应</a>
-        <a href="#about">关于本系统</a>
-        <button class="search" type="button" disabled aria-label="搜索（暂未启用）"><span aria-hidden="true"></span></button>
-      </nav>
       <div class="sheet-body">
         <header class="section-head">
           <h2 id="chains-title">连锁反应</h2>
@@ -211,13 +193,6 @@
     </section>
 
     <section class="sheet about" id="about" aria-labelledby="about-title">
-      <nav class="section-nav" aria-label="关于本系统章节导航">
-        <a class="site-name" href="#top" aria-label="error.shalr 首页"><img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50"></a>
-        <a href="#incidents">事故现场</a>
-        <a href="#chains">连锁反应</a>
-        <a href="#about" aria-current="location">关于本系统</a>
-        <button class="search" type="button" disabled aria-label="搜索（暂未启用）"><span aria-hidden="true"></span></button>
-      </nav>
       <div class="sheet-body">
         <header class="section-head">
           <h2 id="about-title">关于本系统</h2>
@@ -237,9 +212,5 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
-    <span>error.shalr <span class="footer-slash">/</span> 奇思妙想实验室</span>
-    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
-  </footer>
 </body>
 </html>

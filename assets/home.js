@@ -32,11 +32,28 @@ const chainButton = document.querySelector("#chain-preview .more");
 chainButton.setAttribute("aria-controls", timeline.id);
 initPreview(timeline, chainButton, 4);
 
+const nav = document.querySelector(".section-nav");
+const sheets = Array.from(document.querySelectorAll(".sheet"));
+const navLinks = nav.querySelectorAll('a:not(.site-name)');
+
+function updateCurrentSection() {
+  const top = nav.offsetHeight + 1;
+  const current = sheets.find(section => section.getBoundingClientRect().bottom > top) ?? sheets.at(-1);
+  for (const link of navLinks) {
+    if (link.hash === "#" + current.id) {
+      if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+    } else if (link.hasAttribute("aria-current")) {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+window.addEventListener("scroll", updateCurrentSection, { passive: true });
+window.addEventListener("resize", updateCurrentSection);
+window.addEventListener("pageshow", updateCurrentSection);
+updateCurrentSection();
+
 const film = document.querySelector("#film");
-const player = document.querySelector(".player");
-const sound = player.querySelector(".sound");
-const playback = player.querySelector(".playback");
-const time = player.querySelector(".time");
+const sound = document.querySelector(".sound");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function respectMotionPreference() {
@@ -48,39 +65,16 @@ function respectMotionPreference() {
 respectMotionPreference();
 motion.addEventListener("change", respectMotionPreference);
 
-function label(button, text) {
-  button.setAttribute("aria-label", text);
-  button.title = text;
-}
-function syncControls() {
-  label(playback, film.paused ? "播放影片" : "暂停影片");
-  label(sound, film.muted ? "开启声音" : "静音");
-  playback.classList.toggle("playing", !film.paused);
+function updateSound() {
+  const label = film.muted ? "开启声音" : "静音";
+  sound.setAttribute("aria-label", label);
+  sound.title = label;
   sound.classList.toggle("audible", !film.muted);
 }
-function clock(seconds) {
-  return [Math.floor(seconds / 60), Math.floor(seconds % 60)]
-    .map(value => String(value).padStart(2, "0")).join(":");
-}
-function updateTime() {
-  if (Number.isFinite(film.duration)) {
-    time.textContent = `${clock(film.currentTime)} / ${clock(film.duration)}`;
-  }
-}
-function useNativePlayer() {
-  film.controls = true;
-  player.hidden = true;
-}
-playback.addEventListener("click", () => {
-  if (film.paused) film.play().catch(useNativePlayer);
-  else film.pause();
+sound.addEventListener("click", () => {
+  film.muted = !film.muted;
+  if (!film.muted && film.paused) film.play().catch(() => { film.muted = true; });
 });
-sound.addEventListener("click", () => { film.muted = !film.muted; });
-for (const event of ["play", "pause", "volumechange"]) film.addEventListener(event, syncControls);
-film.addEventListener("timeupdate", updateTime);
-film.addEventListener("loadedmetadata", updateTime);
-film.addEventListener("error", useNativePlayer);
-film.controls = false;
-player.hidden = false;
-syncControls();
-updateTime();
+film.addEventListener("volumechange", updateSound);
+sound.hidden = false;
+updateSound();
