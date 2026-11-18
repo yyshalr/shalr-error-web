@@ -10,46 +10,42 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
-test("both previews keep their order through expansion and navigation", async () => {
+test("the incident preview keeps its order through expansion and scrolling", async () => {
   const page = await browser.newPage();
   await page.goto(entry);
-  for (const [selector, initialCount] of [[".incidents .more", 3], ["#chain-preview .more", 4]]) {
-    const button = page.locator(selector);
-    const items = page.locator("#" + await button.getAttribute("aria-controls")).locator(":scope > *:visible");
-    const preview = await items.allTextContents();
-    assert.equal(preview.length, initialCount);
-    await button.click();
-    const expanded = await items.allTextContents();
-    assert.ok(expanded.length > preview.length);
-    assert.deepEqual(expanded.slice(0, preview.length), preview);
-    await page.locator('nav a[href="#about"]').click();
-    await button.click();
-    assert.deepEqual(await items.allTextContents(), preview);
-    await button.click();
-    assert.deepEqual(await items.allTextContents(), expanded);
-  }
+  await page.locator(".archive-link").click();
+  assert.equal(new URL(page.url()).hash, "#incidents");
+  const button = page.locator(".incidents .more");
+  const items = page.locator("#" + await button.getAttribute("aria-controls")).locator(":scope > *:visible");
+  const preview = await items.allTextContents();
+  assert.equal(preview.length, 3);
+  await button.click();
+  const expanded = await items.allTextContents();
+  assert.equal(expanded.length, 4);
+  assert.deepEqual(expanded.slice(0, preview.length), preview);
+  await page.locator("#about h2").scrollIntoViewIfNeeded();
+  await button.click();
+  assert.deepEqual(await items.allTextContents(), preview);
+  await button.click();
+  assert.deepEqual(await items.allTextContents(), expanded);
   await page.close();
 });
 
-test("the shared navigation sticks after the cover and follows clicks and scrolling", async () => {
+test("the homepage contains just the cover, incident list and about section", async () => {
   const page = await browser.newPage();
   await page.goto(entry);
-  const nav = page.getByRole("navigation");
-  assert.equal(await nav.count(), 1);
-  assert.ok((await nav.boundingBox()).y >= page.viewportSize().height - 1);
-  await page.locator(".archive-link").click();
-  for (const id of ["incidents", "about", "chains"]) {
-    if (id === "about") await nav.locator('a[href="#about"]').click();
-    if (id === "chains") await page.locator("#chains").evaluate(section => section.scrollIntoView());
-    await page.waitForFunction(id =>
-      document.querySelector('nav a[aria-current="location"]')?.hash === "#" + id, id);
-    assert.ok(Math.abs((await nav.boundingBox()).y) <= 1);
-    assert.ok((await page.locator("#" + id + " h2").boundingBox()).y >= (await nav.boundingBox()).height - 1);
-  }
+  assert.deepEqual(await page.locator("main > section").evaluateAll(sections =>
+    sections.map(section => section.getAttribute("aria-labelledby"))), ["status-title", "incidents-title", "about-title"]);
+  assert.equal(await page.locator('nav, [role="navigation"], #chains, a[href="#chains"]').count(), 0);
   assert.equal(await page.locator("footer").count(), 0);
-  assert.ok(await nav.locator(".search").isDisabled());
   assert.equal(await page.locator(".filter-strip button:disabled").count(), 7);
   assert.equal(await page.locator(".filter-strip button:enabled").count(), 0);
+  const about = page.locator("#about");
+  await about.scrollIntoViewIfNeeded();
+  const aboutText = await about.innerText();
+  for (const excerpt of ["error.shalr", "奇思妙想实验室的事故档案", "绕过的弯路和意外发现", "素枘生花"]) {
+    assert.ok(aboutText.includes(excerpt));
+  }
   const botanical = page.locator(".about-columns img");
   await botanical.scrollIntoViewIfNeeded();
   assert.ok(await botanical.evaluate(async img => {
@@ -64,7 +60,7 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
   await page.goto(entry);
   const hero = page.locator(".hero");
   assert.deepEqual(await hero.locator(".status-label, .cover-kicker, h1, .status-note").allTextContents(),
-    ["所有系统运行正常", "官方系统状态", "一切正常。", "所有已知问题均已解决。"]);
+    ["所有系统运行正常", "官方系统状态", "一切正常", "所有已知问题均已解决"]);
   const sizes = await hero.locator(".cover-kicker, h1, .status-note").evaluateAll(elements =>
     elements.map(el => parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().height / el.offsetHeight));
   [15, 61.44, 24].forEach((original, index) => assert.ok(Math.abs(sizes[index] - original * .75) < 1));
@@ -84,7 +80,7 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
   await page.close();
 });
 
-test("each section is one viewport tall and the film covers every edge", async () => {
+test("the cover stays centered, with full-height sections and balanced desktop margins", async () => {
   const page = await browser.newPage();
   await page.goto(entry);
   for (const [width, height] of [[320, 640], [390, 844], [1460, 788], [1621, 883]]) {
@@ -93,17 +89,37 @@ test("each section is one viewport tall and the film covers every edge", async (
       await document.fonts.ready;
       const film = document.querySelector("video");
       const rect = film.getBoundingClientRect();
+      const copy = document.querySelector(".status-copy");
+      const center = copy.getBoundingClientRect();
       return {
         width: document.documentElement.scrollWidth,
         heights: Array.from(document.querySelectorAll("main > section"), section => section.getBoundingClientRect().height),
         video: [rect.x, rect.y, rect.width, rect.height],
         fit: getComputedStyle(film).objectFit,
+        center: [center.x + center.width / 2, center.y + center.height / 2],
+        align: getComputedStyle(copy).textAlign,
+        background: getComputedStyle(document.body).backgroundColor,
+        margins: Array.from(document.querySelectorAll(".sheet-body"), el => {
+          const bounds = el.getBoundingClientRect();
+          return [bounds.left / innerWidth, (innerWidth - bounds.right) / innerWidth];
+        }),
       };
     });
     assert.equal(layout.width, width);
-    assert.deepEqual(layout.heights, [height, height, height, height]);
+    assert.deepEqual(layout.heights, [height, height, height]);
     assert.deepEqual(layout.video, [0, 0, width, height]);
     assert.equal(layout.fit, "cover");
+    assert.ok(Math.abs(layout.center[0] - width / 2) <= 1);
+    assert.ok(Math.abs(layout.center[1] - height / 2) <= 1);
+    assert.equal(layout.align, "center");
+    assert.equal(layout.background, "rgb(250, 250, 250)");
+    if (width >= 1000) {
+      assert.equal(layout.margins.length, 2);
+      for (const [left, right] of layout.margins) {
+        assert.ok(Math.abs(left - .1) <= .01 && Math.abs(right - .1) <= .01,
+          `expected about 10% on both sides at ${width}px, got ${left} and ${right}`);
+      }
+    }
   }
   await page.close();
 });

@@ -24,33 +24,6 @@ function initPreview(list, button, limit, count) {
 }
 
 initPreview(incidentList, document.querySelector(".incidents .more"), 3, document.querySelector(".record-count"));
-const chains = document.querySelectorAll(".chain");
-const selected = Math.floor(Math.random() * chains.length);
-chains.forEach((chain, index) => { chain.hidden = index !== selected; });
-const timeline = chains[selected].querySelector("ol");
-const chainButton = document.querySelector("#chain-preview .more");
-chainButton.setAttribute("aria-controls", timeline.id);
-initPreview(timeline, chainButton, 4);
-
-const nav = document.querySelector(".section-nav");
-const sheets = Array.from(document.querySelectorAll(".sheet"));
-const navLinks = nav.querySelectorAll('a:not(.site-name)');
-
-function updateCurrentSection() {
-  const top = nav.offsetHeight + 1;
-  const current = sheets.find(section => section.getBoundingClientRect().bottom > top) ?? sheets.at(-1);
-  for (const link of navLinks) {
-    if (link.hash === "#" + current.id) {
-      if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
-    } else if (link.hasAttribute("aria-current")) {
-      link.removeAttribute("aria-current");
-    }
-  }
-}
-window.addEventListener("scroll", updateCurrentSection, { passive: true });
-window.addEventListener("resize", updateCurrentSection);
-window.addEventListener("pageshow", updateCurrentSection);
-updateCurrentSection();
 
 const film = document.querySelector("#film");
 const sound = document.querySelector(".sound");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fefefe">
+  <meta name="theme-color" content="#fafafa">
   <meta name="description" content="error.shalr 实验档案，收录奇思妙想实验室里的失误、意外和偶尔成功的修复。">
   <title>error.shalr · 奇思妙想实验室</title>
   <link rel="icon" href="Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
@@ -22,8 +22,8 @@
       </header>
       <div class="status-copy">
         <p class="cover-kicker">官方系统状态</p>
-        <h1 id="status-title">一切正常。</h1>
-        <p class="status-note">所有已知问题均已解决。</p>
+        <h1 id="status-title">一切正常</h1>
+        <p class="status-note">所有已知问题均已解决</p>
       </div>
       <figure class="film">
         <video id="film" width="1920" height="1080" autoplay muted playsinline loop
@@ -41,14 +41,6 @@
       </button>
       <a class="archive-link" href="#incidents">事故档案 <span aria-hidden="true">↗</span></a>
     </section>
-
-    <nav class="section-nav" aria-label="首页章节导航">
-      <a class="site-name" href="#top" aria-label="error.shalr 首页"><img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50"></a>
-      <a href="#incidents" aria-current="location">事故现场</a>
-      <a href="#chains">连锁反应</a>
-      <a href="#about">关于本系统</a>
-      <button class="search" type="button" disabled aria-label="搜索（暂未启用）"><span aria-hidden="true"></span></button>
-    </nav>
 
     <section class="sheet incidents" id="incidents" aria-labelledby="incidents-title">
       <div class="sheet-body">
@@ -102,96 +94,6 @@
       </div>
     </section>
 
-    <section class="sheet chains" id="chains" aria-labelledby="chains-title">
-      <div class="sheet-body">
-        <header class="section-head">
-          <h2 id="chains-title">连锁反应</h2>
-          <p>沿着同一个实验，看看第一处改动最后落到了哪里。</p>
-        </header>
-        <div id="chain-preview">
-          <div class="chain">
-            <ol class="timeline" id="film-chain">
-              <li>
-                <span>00:02</span>
-                <div class="event">
-                  <img src="assets/images/hero-poster.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>一次成功的修复 · 发现 K17 停滞</h3><p>V1 影像分镜。镜头折返。邻近方块仍在运动，K17 独自悬在原地。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>00:08</span>
-                <div class="event">
-                  <img src="assets/images/chain-edit.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>修正升程</h3><p>把参数从 0 调到 2.0，保存文件，回到反应堆观察。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>00:11</span>
-                <div class="event">
-                  <img src="assets/images/fracture.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>六次冲击</h3><p>板缝逐次张开，标注脱落，支架也被掀离了原位。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>00:17</span>
-                <div class="event">
-                  <img src="assets/images/chain-restore.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>恢复现场</h3><p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>00:21</span>
-                <div class="event">
-                  <img src="assets/images/hero-poster.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>回到巡检航线</h3><p>最后一帧接回开头，方块进入下一轮升降。</p></div>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="chain" hidden>
-            <ol class="timeline" id="loop-chain">
-              <li>
-                <span>观察</span>
-                <div class="event">
-                  <img src="assets/images/chain-eye.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>待机画面的接缝 · 眨眼挤在接缝上</h3><p>示例实验。单看一遍很自然，循环两遍后，角色像是在发暗号。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>定位</span>
-                <div class="event">
-                  <img src="assets/images/chain-device.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>把首尾并排</h3><p>尾帧保留了一次闭眼，下一轮开头又紧跟着一次。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>调整</span>
-                <div class="event">
-                  <img src="assets/images/chain-idle.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>留出半拍</h3><p>移动第二次眨眼，给循环的接缝留出一段安静的待机。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>复看</span>
-                <div class="event">
-                  <img src="assets/images/standby.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>连续播放三遍</h3><p>遮住进度条，再看一眼能不能猜出画面从哪里重来。</p></div>
-                </div>
-              </li>
-              <li>
-                <span>留档</span>
-                <div class="event">
-                  <img src="assets/images/chain-eye.webp" width="168" height="104" alt="" loading="lazy">
-                  <div><h3>留下接缝对照</h3><p>把修改前后的眨眼各留一帧，方便下一次调整时比较。</p></div>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <button class="more" type="button" aria-controls="chain-preview" aria-expanded="false" hidden>点击查看更多</button>
-        </div>
-      </div>
-    </section>
-
     <section class="sheet about" id="about" aria-labelledby="about-title">
       <div class="sheet-body">
         <header class="section-head">
@@ -201,12 +103,15 @@
         <div class="about-columns">
           <img src="assets/images/about-botanical.svg" alt="" width="247" height="202" loading="lazy">
           <div class="about-copy">
-            <p>这里是 <span lang="en">error.shalr</span>，</p>
-            <p>奇思妙想实验室的事故档案。</p>
-            <p>我们把实验里的失误、绕过的弯路和意外发现留在这里。</p>
-            <p>有时修好一个问题，刚好够写下一篇。</p>
-            <p class="belief">我们相信，<br>每一次翻车，都是下一次「素枘生花」的养分。</p>
-            <p class="signature">— 奇思妙想实验室</p>
+            <p class="about-lead">这里是 <span lang="en">error.shalr</span>，奇思妙想实验室的事故档案。</p>
+            <div>
+              <p>我们把实验里的失误、绕过的弯路和意外发现留在这里。</p>
+              <p>有时修好一个问题，刚好够写下一篇。</p>
+            </div>
+            <div>
+              <p>我们相信，<br>每一次翻车，都是下一次「素枘生花」的养分。</p>
+              <p class="signature">— 奇思妙想实验室</p>
+            </div>
           </div>
         </div>
       </div>
