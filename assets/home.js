@@ -6,24 +6,44 @@ for (let i = incidents.length - 1; i > 0; i--) {
 }
 incidentList.append(...incidents);
 
-function initPreview(list, button, limit, count) {
-  const items = Array.from(list.children);
-  function show(expanded) {
-    items.forEach((item, index) => { item.hidden = !expanded && index >= limit; });
-    button.setAttribute("aria-expanded", String(expanded));
-    button.textContent = expanded ? "收起记录" : "点击查看更多";
-    if (count) {
-      const visible = expanded ? items.length : Math.min(limit, items.length);
-      count.textContent = `已显示 ${visible} / ${items.length} 条`;
-      count.hidden = false;
-    }
-  }
-  show(false);
-  button.hidden = items.length <= limit;
-  button.addEventListener("click", () => show(button.getAttribute("aria-expanded") === "false"));
+const incidentSection = document.querySelector("#incidents");
+const incidentBody = incidentList.parentElement;
+const listFooter = incidentBody.querySelector(".list-foot");
+const moreButton = listFooter.querySelector(".more");
+const recordCount = listFooter.querySelector(".record-count");
+let previewCount = incidents.length;
+
+function showIncidents(expanded) {
+  const visible = expanded ? incidents.length : previewCount;
+  incidents.forEach((item, index) => { item.hidden = index >= visible; });
+  moreButton.setAttribute("aria-expanded", String(expanded));
+  moreButton.textContent = expanded ? "收起记录" : "点击查看更多";
+  recordCount.textContent = `已显示 ${visible} / ${incidents.length} 条`;
 }
 
-initPreview(incidentList, document.querySelector(".incidents .more"), 3, document.querySelector(".record-count"));
+function fitIncidents() {
+  const scrollTop = incidentBody.scrollTop;
+  // Measure at the width the collapsed list will have, without a scrollbar.
+  incidentBody.style.overflowY = "hidden";
+  incidents.forEach(item => { item.hidden = false; });
+  listFooter.hidden = true;
+  previewCount = incidents.length;
+  if (previewCount > 1 && incidentBody.scrollHeight > incidentSection.clientHeight) {
+    listFooter.hidden = false;
+    let overflow = incidentBody.scrollHeight - incidentSection.clientHeight;
+    while (previewCount > 1 && overflow > 0) {
+      previewCount--;
+      overflow -= incidents[previewCount].getBoundingClientRect().height;
+    }
+  }
+  showIncidents(!listFooter.hidden && moreButton.getAttribute("aria-expanded") === "true");
+  incidentBody.style.removeProperty("overflow-y");
+  incidentBody.scrollTop = scrollTop;
+}
+
+moreButton.addEventListener("click", () => showIncidents(moreButton.getAttribute("aria-expanded") === "false"));
+new ResizeObserver(fitIncidents).observe(incidentSection);
+document.fonts.ready.then(fitIncidents);
 
 const film = document.querySelector("#film");
 const sound = document.querySelector(".sound");

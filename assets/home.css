@@ -74,9 +74,10 @@ img, video { display: block; max-width: 100%; }
 }
 .status-label i { width: .76em; height: .76em; border-radius: 50%; background: var(--light-green); }
 .status-copy { place-self: center; padding-inline: 1rem; text-align: center; transform: scale(.75); pointer-events: none; }
-.cover-kicker { font-size: var(--small); text-transform: uppercase; letter-spacing: .055em; color: #e4e8e5; }
+.cover-kicker, .status-note { font-size: var(--small); }
+.cover-kicker { text-transform: uppercase; letter-spacing: .055em; color: #e4e8e5; }
 h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; letter-spacing: -.018em; color: #fff; }
-.status-note { color: #e1e6e2; font-size: var(--body); }
+.status-note { color: #e1e6e2; }
 .archive-link {
   place-self: end;
   display: inline-flex;
@@ -118,6 +119,7 @@ h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; lett
 }
 .sheet + .sheet { border-top: 1px solid var(--line); }
 .sheet-body { min-height: 0; overflow-y: auto; padding-block: clamp(1.5rem, 8dvh, 5rem) clamp(1.5rem, 10dvh, 6rem); }
+.incidents .sheet-body { padding-block-end: 0; }
 .section-head h2 { font-size: var(--heading); line-height: 1.2; letter-spacing: -.035em; }
 .section-head p { margin-top: .35em; color: var(--muted); font-size: var(--small); line-height: 1.6; }
 .about h2 { color: #1d4a3b; }
@@ -160,34 +162,35 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 }
 .about-columns > img { width: min(100%, 21rem); height: auto; justify-self: center; }
 .about-copy {
-  align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  color: #506057;
-  font-size: var(--small);
-  line-height: 1.85;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  max-width: 31em;
+  color: #505552;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.8;
 }
-.about-lead { max-width: 24em; font-size: var(--body); color: var(--ink); text-wrap: balance; }
-.about-copy p + p { margin-top: .65em; }
-.signature { text-align: right; color: #52725d; }
+.about-lead { font-size: clamp(1.3rem, 2.2vw, 2.125rem); font-weight: 700; line-height: 1.45; color: #252b28; }
+.about-copy p + p { margin-top: .4em; }
+.about-closing { border-top: 1px solid #d2d7d3; padding-top: 1em; }
+.about-closing strong { color: #343b37; }
+.signature { font-size: .85em; text-align: right; color: #666e69; }
 
 @media (max-width: 43rem) {
   .hero { --cover-inset: var(--gutter); --cover-edge: .35rem; }
   .brand img { width: 6rem; }
   h1 { font-size: var(--heading); }
-  .status-note { font-size: var(--small); }
   .sheet-body { padding-block: clamp(1.25rem, 6dvh, 3rem); }
   .filter-strip { gap: .3rem; margin-block: 1.25rem .45rem; }
   .filter-strip button { padding: .5em .6em; }
   .incident-grid article { grid-template-columns: 23% minmax(0, 1fr); grid-template-areas: "image title" "image summary" "stamp meta"; gap: .35rem .75rem; padding-block: .85rem; }
   .record-stamp { padding-top: 0; }
-  .about-columns { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .about-columns { grid-template-columns: 1fr; align-content: center; gap: 1.25rem; margin-top: 1.25rem; }
   .about-columns > img { width: clamp(6rem, 18dvh, 10rem); }
-  .about-copy { gap: 1.25rem; }
 }
 @media (max-width: 23rem) {
   :root { --gutter: .85rem; }
   .filter-strip .sort { margin-left: 0; }
+  .about-columns > img { width: 6rem; }
+  .about-lead { font-size: 1.125rem; }
 }

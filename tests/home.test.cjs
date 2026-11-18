@@ -10,24 +10,37 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
-test("the incident preview keeps its order through expansion and scrolling", async () => {
-  const page = await browser.newPage();
+test("the incident preview folds only when records do not fit, preserving their order", async () => {
+  const desktop = { width: 1621, height: 883 };
+  const short = { width: desktop.width, height: 530 };
+  const page = await browser.newPage({ viewport: desktop });
   await page.goto(entry);
+  await page.evaluate(() => document.fonts.ready);
   await page.locator(".archive-link").click();
   assert.equal(new URL(page.url()).hash, "#incidents");
   const button = page.locator(".incidents .more");
   const items = page.locator("#" + await button.getAttribute("aria-controls")).locator(":scope > *:visible");
+  assert.ok(await button.isHidden());
+  const all = await items.allTextContents();
+  assert.equal(all.length, 4);
+  const section = await page.locator("#incidents").boundingBox();
+  const last = await items.last().boundingBox();
+  assert.ok(last.y + last.height <= section.y + section.height + 1);
+
+  await page.setViewportSize(short);
+  await button.waitFor({ state: "visible" });
   const preview = await items.allTextContents();
-  assert.equal(preview.length, 3);
+  assert.ok(preview.length > 0 && preview.length < all.length);
+  assert.deepEqual(preview, all.slice(0, preview.length));
   await button.click();
-  const expanded = await items.allTextContents();
-  assert.equal(expanded.length, 4);
-  assert.deepEqual(expanded.slice(0, preview.length), preview);
+  assert.deepEqual(await items.allTextContents(), all);
   await page.locator("#about h2").scrollIntoViewIfNeeded();
   await button.click();
   assert.deepEqual(await items.allTextContents(), preview);
-  await button.click();
-  assert.deepEqual(await items.allTextContents(), expanded);
+
+  await page.setViewportSize({ width: 1460, height: 788 });
+  await button.waitFor({ state: "hidden" });
+  assert.deepEqual(await items.allTextContents(), all);
   await page.close();
 });
 
@@ -63,7 +76,8 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
     ["所有系统运行正常", "官方系统状态", "一切正常", "所有已知问题均已解决"]);
   const sizes = await hero.locator(".cover-kicker, h1, .status-note").evaluateAll(elements =>
     elements.map(el => parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().height / el.offsetHeight));
-  [15, 61.44, 24].forEach((original, index) => assert.ok(Math.abs(sizes[index] - original * .75) < 1));
+  [15, 61.44].forEach((original, index) => assert.ok(Math.abs(sizes[index] - original * .75) < 1));
+  assert.ok(Math.abs(sizes[0] - sizes[2]) < .1);
   assert.match(await hero.locator(".archive-link").innerText(), /事故档案/);
   assert.equal(await hero.getByRole("button").count(), 1);
   assert.doesNotMatch(await hero.innerText(), /V1|\d\d:\d\d/);
