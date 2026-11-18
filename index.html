@@ -12,58 +12,53 @@
 </head>
 <body id="top">
   <a class="skip" href="#incidents">跳至事故现场</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="#top" aria-label="error.shalr 首页">
-        <img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50">
-        <span lang="en">error.shalr</span>
-      </a>
-      <nav aria-label="页内导航">
-        <a href="#incidents">事故现场</a>
-        <a href="#chains">连锁反应</a>
-        <a href="#about">关于本系统</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero" aria-labelledby="status-title">
-      <div class="wrap hero-inner">
-        <div class="status-copy">
-          <p class="status-label" lang="en"><i aria-hidden="true"></i>System status</p>
-          <h1 id="status-title" lang="en">Everything<br> is fine<span>.</span></h1>
-          <p class="status-note">所有已知问题均已解决。</p>
-          <a class="archive-link" href="#incidents">查阅事故记录 <span aria-hidden="true">↘</span></a>
-        </div>
-        <figure class="film">
-          <video id="film" width="1920" height="1080" autoplay muted playsinline loop controls
-                 poster="assets/images/hero-poster.webp" aria-label="一次成功的修复，V1 实验短片">
-            <source src="Material/error-shalr-V1-sfx.mp4" type="video/mp4">
-            <a href="Material/error-shalr-V1-sfx.mp4">打开 V1 短片</a>
-          </video>
-          <figcaption class="film-bar">
-            <span class="film-name"><span class="film-version">V1</span>一次成功的修复</span>
-            <div class="player" hidden>
-              <span class="time" aria-hidden="true">00:00 / 00:21</span>
-              <button class="icon-button sound" type="button" aria-label="开启声音" title="开启声音">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 9h4l5-4v14l-5-4H4z"/>
-                  <path class="mute-mark" d="m17 10 4 4m0-4-4 4"/>
-                  <path class="sound-mark" d="M16 9q3 3 0 6m2-9q6 6 0 12"/>
-                </svg>
-              </button>
-              <button class="icon-button playback" type="button" aria-label="播放影片" title="播放影片">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path class="play-mark" d="m7 4 12 8-12 8z"/>
-                  <path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
-                </svg>
-              </button>
-            </div>
-          </figcaption>
-        </figure>
+      <header class="cover-head">
+        <a class="brand" href="#top" aria-label="error.shalr 首页">
+          <img src="Material/素枘生...草-矢量Logo.svg" alt="素枘生…草？" width="150" height="50">
+        </a>
+        <p class="status-label" lang="en"><i aria-hidden="true"></i>System status</p>
+      </header>
+      <div class="status-copy">
+        <p class="film-name"><span class="film-version">V1</span>一次成功的修复</p>
+        <h1 id="status-title" lang="en">Everything is fine<span>.</span></h1>
+        <p class="status-note">所有已知问题均已解决。</p>
       </div>
+      <figure class="film">
+        <video id="film" width="1920" height="1080" autoplay muted playsinline loop controls
+               poster="assets/images/hero-poster.webp" aria-label="一次成功的修复，V1 实验短片">
+          <source src="Material/error-shalr-V1-sfx.mp4" type="video/mp4">
+          <a href="Material/error-shalr-V1-sfx.mp4">打开 V1 短片</a>
+        </video>
+        <figcaption class="film-bar">
+          <div class="player" hidden>
+            <span class="time" aria-hidden="true">00:00 / 00:21</span>
+            <button class="icon-button sound" type="button" aria-label="开启声音" title="开启声音">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9h4l5-4v14l-5-4H4z"/>
+                <path class="mute-mark" d="m17 10 4 4m0-4-4 4"/>
+                <path class="sound-mark" d="M16 9q3 3 0 6m2-9q6 6 0 12"/>
+              </svg>
+            </button>
+            <button class="icon-button playback" type="button" aria-label="播放影片" title="播放影片">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path class="play-mark" d="m7 4 12 8-12 8z"/>
+                <path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+              </svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+      <a class="archive-link" href="#incidents">查阅事故记录 <span aria-hidden="true">↘</span></a>
     </section>
 
+    <nav class="wrap" aria-label="页内导航">
+      <a class="site-name" href="#top" lang="en">error.shalr</a>
+      <a href="#incidents">事故现场</a>
+      <a href="#chains">连锁反应</a>
+      <a href="#about">关于本系统</a>
+    </nav>
     <section class="wrap incidents section" id="incidents" aria-labelledby="incidents-title">
       <div class="section-head">
         <div>
