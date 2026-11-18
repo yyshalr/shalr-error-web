@@ -10,57 +10,41 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
-test("the incident card rail shows three desktop cards and pages through every record", async () => {
-  const page = await browser.newPage({ viewport: { width: 1621, height: 883 }, reducedMotion: "reduce" });
-  // Move the original first card to the end to exercise native scroll snap after shuffling.
-  await page.addInitScript(() => { Math.random = () => 0; });
-  await page.goto(entry);
-  await page.locator(".archive-link").click();
-  assert.equal(new URL(page.url()).hash, "#incidents");
+test("incident panels reveal their records on hover, focus and touch", async () => {
+  const desktop = await browser.newPage({ viewport: { width: 1621, height: 883 }, reducedMotion: "reduce" });
+  await desktop.goto(entry);
+  await desktop.locator(".archive-link").click();
+  assert.equal(new URL(desktop.url()).hash, "#incidents");
 
-  const row = page.locator(".incident-row");
-  const button = row.getByRole("button", { name: /[\p{L}]/u });
-  const list = row.locator("#incident-list");
-  const cards = list.locator("article");
-  assert.equal(await cards.count(), 4);
-  assert.doesNotMatch(await button.innerText(), /[\p{L}\p{N}]/u);
-  const rowBox = await row.boundingBox();
-  const listBox = await list.boundingBox();
-  const cardBox = await cards.first().boundingBox();
-  assert.ok(Math.abs(listBox.width / rowBox.width - .96) < .01);
-  assert.ok(Math.abs(cardBox.width / rowBox.width - .32) < .015);
-  assert.ok((await button.boundingBox()).x >= listBox.x + listBox.width - 1);
+  const gallery = desktop.locator("#incident-list");
+  const panels = gallery.locator("article");
+  const buttons = gallery.getByRole("button");
+  assert.equal(await panels.count(), 4);
+  assert.equal(await buttons.count(), 4);
+  const hovered = buttons.nth(1);
+  assert.equal(await hovered.getAttribute("aria-expanded"), "false");
+  await hovered.hover();
+  assert.equal(await hovered.getAttribute("aria-expanded"), "true");
+  assert.ok((await panels.nth(1).boundingBox()).width > (await panels.first().boundingBox()).width);
+  await desktop.mouse.move(0, 0);
+  await buttons.first().focus();
+  assert.equal(await buttons.first().getAttribute("aria-expanded"), "true");
+  assert.equal(await hovered.getAttribute("aria-expanded"), "false");
+  await desktop.close();
 
-  function expectWindow(first, count) {
-    return page.waitForFunction(([first, count]) => {
-      const list = document.querySelector("#incident-list");
-      const frame = list.getBoundingClientRect();
-      const cards = Array.from(list.querySelectorAll("article"));
-      const visible = cards.filter(card => {
-        const box = card.getBoundingClientRect();
-        return box.width > 0 && box.left >= frame.left - 1 && box.right <= frame.right + 1;
-      });
-      return visible.length === count && visible[0] === cards[first];
-    }, [first, count]);
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  await mobile.goto(entry + "#incidents");
+  const controls = mobile.locator("#incident-list article button");
+  for (const index of [1, 3]) {
+    const control = controls.nth(index);
+    await control.tap();
+    assert.equal(await control.getAttribute("aria-expanded"), "true");
+    assert.equal(await mobile.locator('#incident-list button[aria-expanded="true"]').count(), 1);
+    const detail = mobile.locator("#" + await control.getAttribute("aria-controls"));
+    assert.ok(await detail.isVisible());
+    assert.match(await detail.innerText(), /\p{Script=Han}/u);
   }
-
-  await expectWindow(0, 3);
-  await button.click();
-  await expectWindow(1, 3);
-  await button.click();
-  await expectWindow(0, 3);
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expectWindow(0, 1);
-  for (let index = 1; index < 4; index++) {
-    await button.click();
-    await expectWindow(index, 1);
-  }
-  await cards.last().evaluate(card => card.remove());
-  await page.setViewportSize({ width: 1460, height: 788 });
-  await button.waitFor({ state: "hidden" });
-  await expectWindow(0, 3);
-  await page.close();
+  await mobile.close();
 });
 
 test("the homepage contains just the cover, incident list and about section", async () => {
@@ -110,6 +94,29 @@ test("the localized cover autoplays muted with a single sound toggle and honors 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   assert.deepEqual(await film.evaluate(v => [v.paused, v.muted]), [true, true]);
+  await page.close();
+});
+
+test("the cover scrambles near the pointer and restores its original Chinese text", async () => {
+  const page = await browser.newPage({ viewport: { width: 1460, height: 788 } });
+  await page.goto(entry);
+  const glyph = page.locator("h1 .scramble-glyph").first();
+  await glyph.waitFor();
+  const active = ".status-copy .scramble-glyph[data-scramble]";
+  await page.waitForFunction(selector => !document.querySelector(selector), active);
+  const box = await glyph.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.waitForFunction(() => document.querySelector("h1 .scramble-glyph[data-scramble]"));
+  assert.equal(await page.getByRole("heading", { name: "一切正常", exact: true }).count(), 1);
+  await page.mouse.move(0, 0);
+  await page.waitForFunction(selector => !document.querySelector(selector), active);
+  assert.deepEqual(await page.locator(".status-copy > *").allTextContents(),
+    ["官方系统状态", "一切正常", "所有已知问题均已解决"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.move(x, y);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await page.locator(active).count(), 0);
   await page.close();
 });
 

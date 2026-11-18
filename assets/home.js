@@ -5,28 +5,39 @@ for (let i = incidents.length - 1; i > 0; i--) {
   [incidents[i], incidents[j]] = [incidents[j], incidents[i]];
 }
 incidentList.append(...incidents);
-incidentList.scrollTo({ left: 0, behavior: "instant" });
+// Static-page adaptation of React Bits Accordion Gallery (see assets/licenses/react-bits.txt).
+const panelButtons = incidents.map(panel => panel.querySelector(".gallery-toggle"));
+const openRatio = .52;
+incidentList.style.setProperty("--open-grow", openRatio * (incidents.length - 1) / (1 - openRatio));
 
-const moreButton = document.querySelector(".incident-row .more");
-
-function updateCardButton() {
-  const lastOffset = incidentList.scrollWidth - incidentList.clientWidth;
-  const atEnd = incidentList.scrollLeft >= lastOffset - 1;
-  moreButton.hidden = lastOffset <= 1;
-  moreButton.toggleAttribute("data-at-end", atEnd);
-  moreButton.setAttribute("aria-label", atEnd ? "返回首张事故记录" : "查看更多事故记录");
+function openPanel(index) {
+  incidents.forEach((panel, i) => {
+    const active = i === index;
+    const distance = index - i;
+    panel.classList.toggle("is-open", active);
+    panel.style.setProperty("--tilt", Math.sign(distance) * 8 + "deg");
+    panel.style.setProperty("--drift", Math.max(-1.5, Math.min(1.5, distance)) * 3 + "%");
+    panelButtons[i].setAttribute("aria-expanded", String(active));
+    panel.querySelector(".gallery-caption").setAttribute("aria-hidden", String(!active));
+  });
 }
 
-moreButton.addEventListener("click", () => {
-  if (moreButton.hasAttribute("data-at-end")) {
-    incidentList.scrollTo({ left: 0 });
-  } else {
-    incidentList.scrollBy({ left: incidentList.clientWidth });
-  }
+panelButtons.forEach((button, i) => {
+  button.hidden = false;
+  button.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") openPanel(i);
+  });
+  button.addEventListener("focus", () => openPanel(i));
+  button.addEventListener("click", () => openPanel(i));
+  button.addEventListener("keydown", event => {
+    const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    panelButtons[(i + direction + incidents.length) % incidents.length].focus();
+  });
 });
-incidentList.addEventListener("scroll", updateCardButton, { passive: true });
-new ResizeObserver(updateCardButton).observe(incidentList);
-updateCardButton();
+openPanel(Math.min(2, incidents.length - 1));
+incidentList.classList.add("is-ready");
 
 const film = document.querySelector("#film");
 const sound = document.querySelector(".sound");
