@@ -62,6 +62,28 @@ test("the full feed can be read without JavaScript", async () => {
   await page.close();
 });
 
+test("filter changes take effect during liquid motion and honor reduced motion", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  await page.goto(new URL("browse/index.html", home).href);
+  const filters = page.getByRole("group", { name: "筛选事故记录" });
+  const shown = page.getByRole("article");
+  const effects = page.locator(".is-flowing, .goo-mask, .goo-ink");
+  await filters.getByRole("button", { name: "小Linux", exact: true }).click();
+  assert.equal(await shown.getAttribute("data-category"), "小Linux");
+  await page.locator(".is-flowing").getByRole("button", { name: "其他", exact: true }).click();
+  assert.equal(await shown.getAttribute("data-category"), "其他");
+  assert.equal(await filters.getByRole("button", { pressed: true }).count(), 1);
+  assert.equal(await filters.getByRole("button", { name: "其他", pressed: true }).count(), 1);
+  await effects.first().waitFor({ state: "detached" });
+  assert.equal(await effects.count(), 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await filters.getByRole("button", { name: "Live2D", exact: true }).press("Enter");
+  assert.equal(await shown.getAttribute("data-category"), "Live2D");
+  assert.equal(await effects.count(), 0);
+  await page.close();
+});
+
 test("posts and images retain the unfiltered width in every category", async () => {
   const page = await browser.newPage({ viewport: { width: 1597, height: 862 } });
   await page.goto(new URL("browse/index.html", home).href);

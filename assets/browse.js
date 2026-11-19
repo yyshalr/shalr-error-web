@@ -34,7 +34,7 @@ for (const category of ["全部", "小Linux", "Live2D", "网站/前端", "硬件
   total.setAttribute("aria-hidden", "true");
   button.append(total);
   button.addEventListener("click", () => {
-    for (const option of filters.children) {
+    for (const option of filters.querySelectorAll(":scope > button")) {
       option.setAttribute("aria-pressed", String(option === button));
     }
     records.forEach((record, i) => {
