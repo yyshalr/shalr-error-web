@@ -10,6 +10,7 @@
   --caption: .875rem;
   background: var(--paper);
   font-size: 1rem;
+  overflow-y: scroll;
 }
 .masthead {
   position: sticky;

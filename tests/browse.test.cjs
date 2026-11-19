@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 
 const home = process.env.HOME_PAGE_URL || pathToFileURL(resolve(__dirname, "../index.html")).href;
 let browser;
-before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
+before(async () => { browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] }); });
 after(async () => { await browser?.close(); });
 
 test("browse links to the original homepage and filters its feed at phone width", async () => {
@@ -18,7 +18,7 @@ test("browse links to the original homepage and filters its feed at phone width"
   assert.deepEqual(await nav.getByRole("link").allTextContents(), ["主页", "浏览"]);
   assert.equal(await nav.getByRole("link", { name: "浏览" }).getAttribute("aria-current"), "page");
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
 
   const shown = page.getByRole("article");
   const titles = await shown.getByRole("heading").allTextContents();
@@ -52,6 +52,20 @@ test("the full feed can be read without JavaScript", async () => {
   await page.goto(new URL("browse/index.html", home).href);
   assert.equal(await page.getByRole("article").getByRole("heading").count(), 5);
   assert.equal(await page.getByRole("button").count(), 0);
+  await page.close();
+});
+
+test("posts and images retain the unfiltered width in every category", async () => {
+  const page = await browser.newPage({ viewport: { width: 1597, height: 862 } });
+  await page.goto(new URL("browse/index.html", home).href);
+  await page.addStyleTag({ content: "::-webkit-scrollbar { width: 15px; }" });
+  const dimensions = () => page.getByRole("article").first().evaluate(post =>
+    [post.getBoundingClientRect().width, post.querySelector(".media").getBoundingClientRect().width]);
+  const all = await dimensions();
+  for (const name of ["动态影像", "画面实验", "循环实验", "全部"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    assert.deepEqual(await dimensions(), all, name);
+  }
   await page.close();
 });
 
