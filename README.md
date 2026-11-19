@@ -1,18 +1,28 @@
 # error.shalr · 奇思妙想实验室事故档案
 
-一座记录实验失误、绕过的弯路和意外发现的静态网站。首页由 HTML、CSS 和原生 JavaScript 构成，视频、图片和字体均随项目提供。[访问线上站点](https://error.shalr.asia/)
+一座记录实验失误、绕过的弯路和意外发现的静态网站。主页用视频和画廊预览事故，浏览页提供完整记录。两页均由 HTML、CSS 和原生 JavaScript 构成，视频、图片和字体随项目提供。[访问线上站点](https://error.shalr.asia/)
 
 ## 首页结构
 
 | 区域 | 内容与交互 |
 | --- | --- |
-| 视频封面 | V1 短片《一次成功的修复》铺满首屏，默认静音循环播放。中央是带字符扰动效果的「一切正常」，左下角可切换声音，右下角「事故档案」直接打开[浏览页](browse/index.html)。开启系统「减少动态效果」后，首页暂停自动播放并关闭文字扰动。 |
-| 事故现场 | 手风琴画廊支持鼠标悬停、键盘方向键和触屏点按。每次加载时打乱记录顺序，翻页时保持稳定。每页最多 5 条，下方每个圆点代表一页，当前页显示为胶囊。现有 5 条；添加第 6 条后，可用圆点或右上角「点击查看更多」翻页。分类按钮筛选当前画廊，并使用与浏览页相同的液滴过渡。筛选后按该分类的记录数分页。 |
+| 视频封面 | V1 短片《一次成功的修复》默认静音循环播放。鼠标靠近「一切正常」时，文字短暂扰动。左下角切换声音，右下角「事故档案」直达浏览页。 |
+| 事故现场 | 手风琴画廊支持悬停、方向键和触屏点按。加载时打乱记录顺序，再按所选分类分页，每页最多 5 条。有多页时可点页码或「点击查看更多」翻页。 |
 | 关于本系统 | 植物线稿配实验室介绍与署名。早期「连锁反应」时间线封存在 Git 标签 `archive/chain-reaction`，供详情页开发时查阅。 |
 
-页面结构与记录内容在 [index.html](index.html)，排版在 [assets/home.css](assets/home.css)，画廊和声音控件在 [assets/home.js](assets/home.js)。原始委托在 [markdown/](markdown/)，六页面参考图、Logo 和 V1 原片在 [Material/](Material/)。
+首页的卡片内容、排版和交互分别见 [index.html](index.html)、[home.css](assets/home.css) 和 [home.js](assets/home.js)。原始首页委托和设计素材分别见 [markdown/](markdown/) 和 [Material/](Material/)。
 
-浏览页右侧可按类别筛选。左侧目录列出当前可见的事故记录，点击标题可跳至相应记录。刻度与指针动效改编自 [React Bits Line Sidebar](https://reactbits.dev/components/line-sidebar)，使用项目内的原生 JavaScript。顶部「主页」返回原有静态首页。
+## 浏览页
+
+桌面从左到右依次是贴边的记录目录、帖子和分类筛选。窄屏把目录和筛选放在帖子上方。顶部「主页」返回视频封面。[浏览页源码](browse/index.html) · [响应式布局](assets/browse.css)
+
+- 左侧目录用思源黑体 Medium 显示单行标题，超长时显示省略号。点击可跳到对应帖子，滚动时刻度高亮离顶栏最近的记录。[目录交互](assets/line-sidebar.js) · [Line Sidebar 原组件](https://reactbits.dev/components/line-sidebar)
+- 两页共用「全部、小Linux、Live2D、网站/前端、硬件拆解、其他」六个筛选项。悬停出现胶囊背景，点选时播放液滴过渡。浏览页会把不匹配的帖子和目录项从上下向中线收起，下方内容随之上移，各分类的帖子保持等宽。[浏览页筛选](assets/browse.js) · [共用按钮动效](assets/category-motion.js)
+- 现有 5 条记录，署名行右侧用 `YYYY.MM.DD` 显示收录日期。新增记录时，在浏览页的 `#records` 中添加带唯一 `id`、`data-category`、标题和日期的 `article`。左侧目录和分类计数会自动生成。需要在主页预览的记录，再加入首页的 `#incident-list`。[浏览页记录](browse/index.html) · [首页画廊](index.html#incident-list)
+
+## 入场动效
+
+打开页面或在主页与浏览页之间切换时，视口内的标题、按钮、目录项和图片各自出现横向矩形错位与青紫色边，约 0.48 秒后归位。从浏览器历史缓存返回时也会重播。开启系统「减少动态效果」会跳过入场、液滴和筛选折叠动画，并暂停首页视频自动播放。[入场脚本](assets/page-entry.js)
 
 ## 本地预览
 
@@ -41,13 +51,14 @@ Pages 已关联私有仓库 [yyshalr/web.error.shalr](https://github.com/yyshalr
 mkdir -p dist/Material && cp -R index.html browse assets dist/ && cp Material/error-shalr-V1-sfx.mp4 'Material/素枘生...草-矢量Logo.svg' dist/Material/
 ```
 
-首次发布浏览页前，将 Pages 控制台的构建命令更新为上方版本，以便将 `browse/` 一同复制到发布目录。更新首页样式或脚本后，在引用该文件的 HTML 中同步更新 `?v=` 值。版本号取文件 SHA-256 的前 8 位，便于 Safari 在部署后加载新版。
+Pages 的构建命令需要包含 `browse/`，否则首屏「事故档案」的目标页面不会出现在发布目录中。更新带版本号的样式或脚本后，将引用它的每份 HTML 中的 `?v=` 更新为文件 SHA-256 的前 8 位。
 
-## 版本状态
+## 验证
 
-下表记录 2026-11-19 的首页功能版本。
+在已安装 Google Chrome、Node.js 和 Playwright 的环境中，从仓库根目录运行两页的回归测试。
 
-| 位置 | 功能提交 | 状态 |
-| --- | --- | --- |
-| GitHub `master` 与线上站点 | `6bfd87d` | 视频背景右键显示普通页面菜单。已在正式域名用 Safari 27.3 验证，Chrome 回归测试通过。 |
-| 本地 `master` | `1d3ef8e` | 将同样的右键处理扩展到首屏 Logo 和「事故档案」入口，保留点击与键盘跳转。按本轮约定，仅本地提交，未实测、未部署。 |
+```sh
+node --test tests/home.test.cjs tests/browse.test.cjs
+```
+
+2026-11-19，使用本地 HTTP 服务加载按上述 Pages 命令生成的 `dist`，Chrome 的 16 项回归全部通过。覆盖首页视频与画廊、两页跳转、分类筛选、目录定位、逐元素入场及「减少动态效果」。桌面与窄屏布局由浏览器测试覆盖，手机真机尚未验收。
