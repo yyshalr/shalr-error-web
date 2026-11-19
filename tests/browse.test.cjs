@@ -10,11 +10,11 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] }); });
 after(async () => { await browser?.close(); });
 
-test("page entry assembles visible components once and respects reduced motion", async () => {
+test("page entry glitches individual visible elements once and respects reduced motion", async () => {
   const page = await browser.newPage({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
     const observer = new MutationObserver(() => {
-      const svg = document.querySelector("#entry-shards")?.ownerSVGElement;
+      const svg = document.querySelector("#entry-glitch")?.ownerSVGElement;
       if (svg) {
         svg.pauseAnimations();
         observer.disconnect();
@@ -22,17 +22,37 @@ test("page entry assembles visible components once and respects reduced motion",
     });
     observer.observe(document, { childList: true, subtree: true });
   });
-  for (const [url, target] of [[home, ".status-copy"], [new URL("browse/index.html", home).href, "#fracture"]]) {
+  const cases = [
+    [home, [".brand", ".status-copy h1", ".film", ".sound"]],
+    [new URL("browse/index.html", home).href, ["#fracture h2", "#fracture .media", "#fracture strong",
+      "#fracture time", ".line-sidebar a", ".categories button"]],
+    [new URL("#incidents", home).href, ["#incidents-title", ".gallery-panel > img", ".gallery-panel.is-open h3"]],
+  ];
+  for (const [url, targets] of cases) {
     await page.goto(url);
-    assert.ok(await page.locator(target).evaluate(el => el.classList.contains("is-assembling")));
-    assert.equal(await page.locator("#entry-shards feOffset").count(), 4);
-    await page.locator("#entry-shards").evaluate(filter => filter.ownerSVGElement.unpauseAnimations());
-    await page.waitForFunction(() => !document.querySelector("#entry-shards, .is-assembling"));
+    await page.locator("#entry-glitch").waitFor({ state: "attached" });
+    for (const selector of targets) {
+      const filter = await page.locator(selector).first().evaluate(el => getComputedStyle(el).filter);
+      assert.match(filter, /entry-glitch/, selector);
+    }
+    assert.equal(await page.locator(".is-assembling .is-assembling").count(), 0);
+    const scales = await page.locator("#entry-glitch").evaluate(filter => {
+      const svg = filter.ownerSVGElement;
+      const movement = filter.querySelector('feDisplacementMap animate[attributeName="scale"]');
+      const samples = [0, .25, .5, .75].map(progress => {
+        svg.setCurrentTime(movement.getStartTime() + movement.getSimpleDuration() * progress);
+        return movement.parentNode.scale.animVal;
+      });
+      svg.unpauseAnimations();
+      return samples;
+    });
+    assert.ok(new Set(scales).size > 1, "displacement must change during entry");
+    await page.waitForFunction(() => !document.querySelector("#entry-glitch, .is-assembling"));
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
-    assert.equal(await page.locator("#entry-shards, .is-assembling").count(), 0);
+    assert.equal(await page.locator("#entry-glitch, .is-assembling").count(), 0);
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    assert.equal(await page.locator("#entry-shards").count(), 0);
+    assert.equal(await page.locator("#entry-glitch").count(), 0);
   }
   await page.close();
 });

@@ -46,17 +46,6 @@
     if (!frame) frame = requestAnimationFrame(paint);
   }
 
-  const intro = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    intro.disconnect();
-    if (motion.matches) return;
-    const now = performance.now();
-    glyphs.forEach((glyph, i) => {
-      scramble(glyph, now, 250 + duration * (.75 * i / glyphs.length + .25 * Math.random()));
-    });
-  });
-  intro.observe(copy);
-
   function respondToPointer(event) {
     if (motion.matches || (event.type === "pointerdown" && event.button !== 0)) return;
     const now = performance.now();
