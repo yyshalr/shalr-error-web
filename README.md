@@ -6,11 +6,13 @@
 
 | 区域 | 内容与交互 |
 | --- | --- |
-| 视频封面 | V1 短片《一次成功的修复》铺满首屏，默认静音循环播放。中央是带字符扰动效果的「一切正常」，左下角可切换声音，右下角「事故档案」跳至画廊。开启系统「减少动态效果」后，首页暂停自动播放并关闭文字扰动。 |
+| 视频封面 | V1 短片《一次成功的修复》铺满首屏，默认静音循环播放。中央是带字符扰动效果的「一切正常」，左下角可切换声音，右下角「事故档案」直接打开[浏览页](browse/index.html)。开启系统「减少动态效果」后，首页暂停自动播放并关闭文字扰动。 |
 | 事故现场 | 手风琴画廊支持鼠标悬停、键盘方向键和触屏点按。每次加载时打乱记录顺序，翻页时保持稳定。每页最多 5 条，下方每个圆点代表一页，当前页显示为胶囊。现有 5 条；添加第 6 条后，可用圆点或右上角「点击查看更多」翻页。分类按钮目前仅作展示。 |
 | 关于本系统 | 植物线稿配实验室介绍与署名。早期「连锁反应」时间线封存在 Git 标签 `archive/chain-reaction`，供详情页开发时查阅。 |
 
 页面结构与记录内容在 [index.html](index.html)，排版在 [assets/home.css](assets/home.css)，画廊和声音控件在 [assets/home.js](assets/home.js)。原始委托在 [markdown/](markdown/)，六页面参考图、Logo 和 V1 原片在 [Material/](Material/)。
+
+浏览页以纵向信息流展示记录，可按类别筛选。顶部「主页」返回原有静态首页，「浏览」标记当前页面。
 
 ## 本地预览
 
@@ -20,7 +22,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 [本地首页](http://127.0.0.1:8000/)，按 `Ctrl+C` 停止服务。
+打开[本地首页](http://127.0.0.1:8000/)或[浏览页](http://127.0.0.1:8000/browse/)，按 `Ctrl+C` 停止服务。
 
 ## Cloudflare Pages 部署
 
@@ -36,10 +38,10 @@ Pages 已关联私有仓库 [yyshalr/web.error.shalr](https://github.com/yyshalr
 | 环境变量 | 无 |
 
 ```sh
-mkdir -p dist/Material && cp -R index.html assets dist/ && cp Material/error-shalr-V1-sfx.mp4 'Material/素枘生...草-矢量Logo.svg' dist/Material/
+mkdir -p dist/Material && cp -R index.html browse assets dist/ && cp Material/error-shalr-V1-sfx.mp4 'Material/素枘生...草-矢量Logo.svg' dist/Material/
 ```
 
-该命令将首页、运行资源、V1 视频和 Logo 复制到发布目录。更新 `assets/home.css` 或 `assets/home.js` 后，同步更新 `index.html` 中对应的 `?v=` 值；当前使用文件 SHA-256 的前 8 位，便于 Safari 在部署后加载新版。
+首次发布浏览页前，将 Pages 控制台的构建命令更新为上方版本，以便将 `browse/` 一同复制到发布目录。更新首页样式或脚本后，在引用该文件的 HTML 中同步更新 `?v=` 值。版本号取文件 SHA-256 的前 8 位，便于 Safari 在部署后加载新版。
 
 ## 版本状态
 

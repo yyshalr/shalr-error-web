@@ -1,5 +1,5 @@
 for (const link of document.querySelectorAll('.hero button[role="link"]')) {
-  link.addEventListener("click", () => location.assign("#" + link.getAttribute("aria-controls")));
+  link.addEventListener("click", () => location.assign(link.dataset.href));
 }
 
 const incidentList = document.querySelector("#incident-list");

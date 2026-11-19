@@ -1,0 +1,123 @@
+.browse {
+  --shell: 63rem;
+  --edge: clamp(1rem, 3vw, 2rem);
+  --border: #dfe5df;
+  --caption: .875rem;
+  background: var(--paper);
+  font-size: 1rem;
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+.masthead-inner, .browse-layout { max-width: var(--shell); margin-inline: auto; }
+.masthead-inner {
+  min-height: 4.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--edge);
+}
+.wordmark { width: 8.25rem; height: auto; }
+.masthead nav { display: flex; align-self: stretch; gap: 2rem; }
+.masthead nav a {
+  display: grid;
+  align-items: center;
+  position: relative;
+  min-width: 2.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+.masthead nav a:is(:hover, [aria-current]) { color: var(--ink); }
+.masthead nav a[aria-current] { font-weight: 700; }
+.masthead nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto .3rem 0;
+  height: 3px;
+  background: var(--green);
+}
+.browse-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16.5rem) minmax(0, 1fr);
+  padding-inline: var(--edge);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.directory { position: sticky; top: 4.25rem; padding-top: 2.6rem; }
+.directory h1 { margin: 0; color: var(--ink); font-size: var(--heading); line-height: 1.2; }
+.intro { margin-top: .7rem; color: var(--muted); max-width: 15em; line-height: 1.75; }
+.categories { display: grid; gap: .35rem; margin-top: 2.1rem; max-width: 13.5rem; }
+.categories button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+  min-height: 2.75rem;
+  padding: .4rem 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.categories button:hover { background: #eaf0eb; }
+.categories button[aria-pressed="true"] { color: white; background: var(--ink); font-weight: 700; }
+.categories button span { font-size: var(--caption); font-variant-numeric: tabular-nums; }
+.stream {
+  min-width: 0;
+  scroll-margin-top: 4.25rem;
+  border-inline: 1px solid var(--border);
+  background: #fff;
+}
+.stream article {
+  --inset: clamp(1rem, 2vw, 1.65rem);
+  --avatar: 2.5rem;
+  --gap: .85rem;
+  position: relative;
+  padding: 1.55rem var(--inset) 1.55rem calc(var(--inset) + var(--avatar) + var(--gap));
+  border-bottom: 1px solid var(--border);
+}
+.stream article::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  left: var(--inset);
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 50%;
+  background: #eef1eb url("images/chain-device.webp") 50% 52% / cover;
+}
+.byline { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem; color: var(--muted); font-size: var(--caption); }
+.byline strong { color: var(--ink); font-size: 1rem; }
+.byline .stamp { margin-left: auto; font-variant-numeric: tabular-nums; }
+.stream h2 { margin: .35rem 0 .25rem; color: var(--ink); font-size: 1.4rem; line-height: 1.4; letter-spacing: -.025em; }
+.stream article > p:not([class]) { line-height: 1.7; }
+.tags { margin-top: .35rem; color: var(--green); font-size: var(--caption); }
+.media {
+  width: 100%;
+  height: auto;
+  margin-top: .85rem;
+  border-radius: .85rem;
+  border: 1px solid var(--border);
+}
+@media (max-width: 46rem) {
+  .browse-layout { display: block; max-width: 41rem; padding: 0; }
+  .masthead-inner { min-height: 3.5rem; max-width: 41rem; }
+  .wordmark { width: 7.1rem; }
+  .directory { position: static; padding: 1.5rem var(--edge) 1rem; }
+  .directory h1 { font-size: 2rem; }
+  .intro { max-width: none; margin-top: .4rem; }
+  .categories { display: flex; flex-wrap: wrap; gap: .15rem; max-width: none; margin-top: 1rem; }
+  .categories button { min-height: 2.4rem; padding-inline: .7rem; font-size: var(--caption); }
+  .categories button span { font-size: .75rem; }
+  .stream { scroll-margin-top: 3.5rem; border-top: 1px solid var(--border); }
+  .stream article { --avatar: 2rem; --gap: .6rem; }
+  .stream h2 { font-size: 1.25rem; }
+}
+@media (max-width: 41rem) {
+  .stream { border-inline: 0; }
+}

@@ -12,9 +12,7 @@ after(async () => { await browser?.close(); });
 
 test("incident panels reveal their records on hover, focus and touch", async () => {
   const desktop = await browser.newPage({ viewport: { width: 1621, height: 883 }, reducedMotion: "reduce" });
-  await desktop.goto(entry);
-  await desktop.locator(".archive-link").click();
-  assert.equal(new URL(desktop.url()).hash, "#incidents");
+  await desktop.goto(entry + "#incidents");
 
   const gallery = desktop.locator("#incident-list");
   const panels = gallery.locator("article");
