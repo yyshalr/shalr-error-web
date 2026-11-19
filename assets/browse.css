@@ -1,6 +1,4 @@
 .browse {
-  --shell: 63rem;
-  --edge: clamp(1rem, 3vw, 2rem);
   --border: #dfe5df;
   --caption: .875rem;
   background: var(--paper);
@@ -13,13 +11,12 @@
   border-bottom: 1px solid var(--border);
   background: var(--paper);
 }
-.masthead-inner, .browse-layout { max-width: var(--shell); margin-inline: auto; }
+.masthead-inner, .browse-layout { width: var(--content-width); margin-inline: auto; }
 .masthead-inner {
   min-height: 4.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-inline: var(--edge);
 }
 .wordmark { width: 8.25rem; height: auto; }
 .masthead nav { display: flex; align-self: stretch; gap: 2rem; }
@@ -43,7 +40,6 @@
 .browse-layout {
   display: grid;
   grid-template-columns: minmax(12rem, 16.5rem) minmax(0, 1fr);
-  padding-inline: var(--edge);
   column-gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
@@ -105,10 +101,10 @@
   border: 1px solid var(--border);
 }
 @media (max-width: 46rem) {
-  .browse-layout { display: block; max-width: 41rem; padding: 0; }
-  .masthead-inner { min-height: 3.5rem; max-width: 41rem; }
+  .browse-layout { display: block; }
+  .masthead-inner { min-height: 3.5rem; }
   .wordmark { width: 7.1rem; }
-  .directory { position: static; padding: 1.5rem var(--edge) 1rem; }
+  .directory { position: static; padding-block: 1.5rem 1rem; }
   .directory h1 { font-size: 2rem; }
   .intro { max-width: none; margin-top: .4rem; }
   .categories { display: flex; flex-wrap: wrap; gap: .15rem; max-width: none; margin-top: 1rem; }

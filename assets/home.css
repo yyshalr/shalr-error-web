@@ -11,6 +11,7 @@
   font-display: swap;
 }
 :root {
+  --content-width: 80%;
   --small: clamp(.75rem, 1.1vw, .9375rem);
   --body: calc(var(--small) * 1.6);
   --heading: calc(var(--body) * 1.6);
@@ -120,7 +121,7 @@ h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; lett
 .sheet {
   display: flex;
   flex-direction: column;
-  width: 80%;
+  width: var(--content-width);
   margin-inline: auto;
   container-type: inline-size;
   background: var(--paper);
