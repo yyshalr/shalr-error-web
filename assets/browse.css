@@ -120,7 +120,7 @@
 .directory { grid-area: directory; position: sticky; top: calc(var(--bar-height) + 1px); padding-top: 2.6rem; }
 .directory h1 { margin: 0; color: var(--ink); font-size: var(--heading); line-height: 1.2; }
 .intro { margin-top: .7rem; color: var(--muted); max-width: 15em; line-height: 1.75; }
-.categories { position: relative; display: grid; gap: .35rem; margin-top: 2.1rem; max-width: 13.5rem; }
+.categories { display: grid; gap: .35rem; margin-top: 2.1rem; max-width: 13.5rem; }
 .categories button {
   display: flex;
   align-items: center;
@@ -137,16 +137,6 @@
 .categories button:hover { background: #eaf0eb; }
 .categories button[aria-pressed="true"] { color: white; background: var(--ink); font-weight: 700; }
 .categories button span { font-size: var(--caption); font-variant-numeric: tabular-nums; }
-.categories.is-flowing > button[aria-pressed="true"] { color: var(--ink); background: transparent; }
-.categories .goo-mask, .categories .goo-ink {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.categories .goo-ink { margin: 0; max-width: none; background: var(--ink); }
-.categories .goo-ink > button { color: white; background: transparent; }
 .stream {
   grid-area: stream;
   min-width: 0;

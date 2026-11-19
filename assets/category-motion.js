@@ -1,7 +1,8 @@
 // Selection motion adapted from React Bits Gooey Nav. See licenses/react-bits.txt.
 (() => {
-  const filters = document.querySelector(".categories");
-  const buttons = [...filters.querySelectorAll("button")];
+  const filters = document.querySelector("[data-category-motion]");
+  const controls = [...filters.querySelectorAll(":scope > button")];
+  const buttons = controls.filter(button => button.hasAttribute("aria-pressed"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const count = 12;
   let selected = buttons.find(button => button.getAttribute("aria-pressed") === "true");
@@ -53,7 +54,7 @@
         return { rect, position: departure[i] };
       });
       ink = document.createElement("div");
-      ink.className = "categories goo-ink";
+      ink.className = filters.className + " goo-ink";
       ink.inert = true;
       ink.setAttribute("aria-hidden", "true");
       ink.style.mask = "url(#category-liquid)";
@@ -62,7 +63,7 @@
     }
     // Mask the original button typography along with its background so every
     // label stays readable while the liquid crosses it.
-    ink.replaceChildren(...buttons.map(button => button.cloneNode(true)));
+    ink.replaceChildren(...controls.map(button => button.cloneNode(true)));
     const paths = drops.map(({ position }, i) => {
       const to = segment(newButton, i);
       const spread = Math.min(32, Math.hypot(to.x - position.x, to.y - position.y) * .3);
@@ -102,8 +103,8 @@
   }
 
   // Read the outgoing pill before the new bold label can rewrap the mobile rows.
-  filters.addEventListener("click", () => {
-    if (!drops.length && !reduced.matches) {
+  filters.addEventListener("click", event => {
+    if (!drops.length && !reduced.matches && buttons.includes(event.target.closest("button"))) {
       departure = Array.from({ length: count }, (_, i) => segment(selected, i));
     }
   }, true);

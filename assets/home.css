@@ -136,12 +136,23 @@ h1 { margin-block: .2em .32em; font-size: var(--display); line-height: 1.2; lett
 .section-head p { margin-top: .35em; color: var(--muted); font-size: var(--small); line-height: 1.6; }
 .about h2 { color: #1d4a3b; }
 h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
-.filter-strip { gap: 1cqw; margin-block: 1.6cqw 1cqw; flex-wrap: wrap; }
+.filter-strip { --pill-fill: #223129; gap: 1cqw; margin-block: 1.6cqw 1cqw; flex-wrap: wrap; }
 .filter-strip button { appearance: none; border: 0; background: none; opacity: 1; color: var(--ink); cursor: default; padding: .55em .9em; font-size: var(--small); line-height: 1.35; font-weight: 700; }
-.filter-strip .selected { border-radius: 99px; background: #223129; color: white; }
+.filter-strip button[aria-pressed="true"] { border-radius: 99px; background: var(--pill-fill); color: white; }
 .filter-strip .more-incidents { margin-left: auto; font-weight: 400; padding-right: 0; }
-.filter-strip .more-incidents:enabled { cursor: pointer; }
+.filter-strip button:enabled { cursor: pointer; }
 .filter-strip .more-incidents:enabled:is(:hover, :focus-visible) { font-weight: 700; }
+[data-category-motion] { position: relative; }
+[data-category-motion].is-flowing > button[aria-pressed="true"] { color: var(--ink); background: transparent; }
+[data-category-motion] .goo-mask, [data-category-motion] .goo-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-category-motion] .goo-ink { margin: 0; max-width: none; background: var(--pill-fill, var(--ink)); }
+[data-category-motion] .goo-ink > button { color: white; background: transparent; }
 /* React Bits Accordion Gallery, adapted for the local homepage. */
 .accordion-gallery {
   --gallery-height: clamp(19rem, 64dvh, 38rem);
