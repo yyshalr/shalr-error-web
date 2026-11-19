@@ -12,7 +12,7 @@
 
 页面结构与记录内容在 [index.html](index.html)，排版在 [assets/home.css](assets/home.css)，画廊和声音控件在 [assets/home.js](assets/home.js)。原始委托在 [markdown/](markdown/)，六页面参考图、Logo 和 V1 原片在 [Material/](Material/)。
 
-浏览页以纵向信息流展示记录，可按类别筛选。顶部「主页」返回原有静态首页，「浏览」标记当前页面。
+浏览页右侧可按类别筛选。左侧目录列出当前可见的事故记录，点击标题可跳至相应记录。刻度与指针动效改编自 [React Bits Line Sidebar](https://reactbits.dev/components/line-sidebar)，使用项目内的原生 JavaScript。顶部「主页」返回原有静态首页。
 
 ## 本地预览
 

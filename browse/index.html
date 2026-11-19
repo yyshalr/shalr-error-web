@@ -7,8 +7,9 @@
   <title>浏览 · error.shalr</title>
   <link rel="icon" href="../Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/home.css?v=bba723ae">
-  <link rel="stylesheet" href="../assets/browse.css?v=76570c12">
-  <script defer src="../assets/browse.js"></script>
+  <link rel="stylesheet" href="../assets/browse.css?v=f3b59a86">
+  <script defer src="../assets/browse.js?v=e80d91c6"></script>
+  <script defer src="../assets/line-sidebar.js?v=491fc08c"></script>
 </head>
 <body class="browse">
   <a class="skip" href="#records">跳至事故记录</a>
@@ -22,41 +23,42 @@
     </div>
   </header>
   <main class="browse-layout">
+    <nav class="line-sidebar" aria-label="事故记录目录" hidden><ol></ol></nav>
     <div class="directory">
       <h1>事故现场</h1>
       <p class="intro">那些看起来不太顺利，后来值得留档的片刻。</p>
       <div class="categories" role="group" aria-label="筛选事故记录" hidden></div>
     </div>
     <section class="stream" id="records" aria-label="事故记录" tabindex="-1">
-      <article data-category="动态影像">
+      <article id="fracture" data-category="动态影像">
         <p class="byline"><strong>shalr</strong><span>V1 分镜</span><span class="stamp">片中 00:11</span></p>
         <h2>只把升程加了两毫米</h2>
         <p>保存，热更新，方块重新升起。片刻之后，一整排承板开始松动。</p>
         <p class="tags">#动态影像　#V1分镜</p>
         <img class="media" src="../assets/images/fracture.webp" alt="桌面窗口里，反应堆的承板和白色方块散落一地" width="640" height="360">
       </article>
-      <article data-category="画面实验">
+      <article id="forest" data-category="画面实验">
         <p class="byline"><strong>shalr</strong><span>示例记录</span></p>
         <h2>树影比风早到了一帧</h2>
         <p>试着把风声往前挪一点。对齐第一片叶子时，才发现猫已经醒了。</p>
         <p class="tags">#画面实验　#树影</p>
         <img class="media" src="../assets/images/forest.webp" alt="林间树影下，两位女孩身旁围着几只猫" width="640" height="360" loading="lazy">
       </article>
-      <article data-category="动态影像">
+      <article id="k17" data-category="动态影像">
         <p class="byline"><strong>shalr</strong><span>V1 分镜</span><span class="stamp">片中 00:02</span></p>
         <h2>K17 卡在了半空</h2>
         <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
         <p class="tags">#动态影像　#V1分镜</p>
         <img class="media" src="../assets/images/terminal.webp" alt="方块阵列前的终端显示 K17 的检查结果，正等待输入密码" width="640" height="360" loading="lazy">
       </article>
-      <article data-category="循环实验">
+      <article id="standby" data-category="循环实验">
         <p class="byline"><strong>shalr</strong><span>示例记录</span></p>
         <h2>待机画面里，谁眨了两次眼？</h2>
         <p>把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。</p>
         <p class="tags">#循环实验　#待机</p>
         <img class="media" src="../assets/images/standby.webp" alt="趴在桌边的蓝眼角色，正把手放在像素小装置上" width="640" height="360" loading="lazy">
       </article>
-      <article data-category="动态影像">
+      <article id="restore" data-category="动态影像">
         <p class="byline"><strong>shalr</strong><span>V1 分镜</span><span class="stamp">片中 00:17</span></p>
         <h2>回车之后，碎片归位</h2>
         <p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p>

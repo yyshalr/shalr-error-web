@@ -1,4 +1,5 @@
 .browse {
+  --bar-height: 4.25rem;
   --border: #dfe5df;
   --caption: .875rem;
   background: var(--paper);
@@ -11,9 +12,9 @@
   border-bottom: 1px solid var(--border);
   background: var(--paper);
 }
-.masthead-inner, .browse-layout { width: var(--content-width); margin-inline: auto; }
+.masthead-inner { width: var(--content-width); margin-inline: auto; }
 .masthead-inner {
-  min-height: 4.25rem;
+  min-height: var(--bar-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,12 +39,73 @@
   background: var(--green);
 }
 .browse-layout {
+  --outer-margin: calc((100% - var(--content-width)) / 2);
+  margin-inline-end: var(--outer-margin);
   display: grid;
-  grid-template-columns: minmax(12rem, 16.5rem) minmax(0, 1fr);
-  column-gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: clamp(11rem, 18vw, 19rem) minmax(0, 1fr) clamp(10rem, 15vw, 16.5rem);
+  grid-template-areas: "rail stream directory";
+  column-gap: clamp(1rem, 2vw, 2.5rem);
   align-items: start;
 }
-.directory { position: sticky; top: 4.25rem; padding-top: 2.6rem; }
+/* React Bits Line Sidebar — local palette and responsive dimensions. */
+.line-sidebar {
+  --marker: clamp(1.25rem, 3.5vw, 3.75rem);
+  --shift: clamp(.5rem, 1.6vw, 1.875rem);
+  --item-gap: 1.25rem;
+  grid-area: rail;
+  position: sticky;
+  top: calc(var(--bar-height) + 1px);
+  margin-block-start: 2.6rem;
+  max-height: calc(100dvh - var(--bar-height) - 1px);
+  overflow-y: auto;
+}
+.line-sidebar ol {
+  list-style: none;
+  margin: 0;
+  padding: .4rem 0;
+  display: grid;
+  gap: var(--item-gap);
+}
+.line-sidebar a {
+  position: relative;
+  display: block;
+  padding: .2rem var(--shift) .2rem var(--marker);
+  outline-offset: -2px;
+}
+.line-sidebar a::before, .line-sidebar li:has(~ li:not([hidden])) a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 1px;
+  background-color: #819086;
+  transform-origin: left center;
+}
+.line-sidebar a::before {
+  top: 50%;
+  width: var(--marker);
+  background-color: color-mix(in srgb, var(--green) calc(var(--effect, 0) * 100%), #819086);
+  transform: scaleX(calc(.7 + var(--effect, 0) * .5));
+}
+.line-sidebar li:has(~ li:not([hidden])) a::after {
+  top: calc(100% + var(--item-gap) / 2);
+  width: calc(var(--marker) / 2);
+  opacity: .5;
+  transform: scaleX(calc(.7 + var(--effect, 0) * .6));
+}
+.line-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5em;
+  color: color-mix(in srgb, var(--green) calc(var(--effect, 0) * 100%), var(--muted));
+  transform: translateX(calc(var(--effect, 0) * var(--shift)));
+  line-height: 1.4;
+}
+.line-index { font: .8em ui-monospace, monospace; opacity: calc(.65 + var(--effect, 0) * .35); }
+@media (prefers-reduced-motion: reduce) {
+  .line-sidebar { --shift: 0px; }
+  .line-sidebar a::before, .line-sidebar li:has(~ li:not([hidden])) a::after { transform: none; }
+}
+.directory { grid-area: directory; position: sticky; top: calc(var(--bar-height) + 1px); padding-top: 2.6rem; }
 .directory h1 { margin: 0; color: var(--ink); font-size: var(--heading); line-height: 1.2; }
 .intro { margin-top: .7rem; color: var(--muted); max-width: 15em; line-height: 1.75; }
 .categories { display: grid; gap: .35rem; margin-top: 2.1rem; max-width: 13.5rem; }
@@ -64,12 +126,14 @@
 .categories button[aria-pressed="true"] { color: white; background: var(--ink); font-weight: 700; }
 .categories button span { font-size: var(--caption); font-variant-numeric: tabular-nums; }
 .stream {
+  grid-area: stream;
   min-width: 0;
-  scroll-margin-top: 4.25rem;
+  scroll-margin-top: calc(var(--bar-height) + 1px);
   border-inline: 1px solid var(--border);
   background: #fff;
 }
 .stream article {
+  scroll-margin-top: calc(var(--bar-height) + 1px);
   --inset: clamp(1rem, 2vw, 1.65rem);
   --avatar: 2.5rem;
   --gap: .85rem;
@@ -100,9 +164,15 @@
   border-radius: .85rem;
   border: 1px solid var(--border);
 }
-@media (max-width: 46rem) {
-  .browse-layout { display: block; }
-  .masthead-inner { min-height: 3.5rem; }
+@media (max-width: 56rem) {
+  .browse-layout {
+    margin-inline-end: 0;
+    column-gap: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--outer-margin);
+    grid-template-areas: "rail directory ." "stream stream stream";
+  }
+  .line-sidebar { position: static; margin-block: 1.5rem 1rem; max-height: none; }
+  .browse { --bar-height: 3.5rem; }
   .wordmark { width: 7.1rem; }
   .directory { position: static; padding-block: 1.5rem 1rem; }
   .directory h1 { font-size: 2rem; }
@@ -110,7 +180,11 @@
   .categories { display: flex; flex-wrap: wrap; gap: .15rem; max-width: none; margin-top: 1rem; }
   .categories button { min-height: 2.4rem; padding-inline: .7rem; font-size: var(--caption); }
   .categories button span { font-size: .75rem; }
-  .stream { scroll-margin-top: 3.5rem; border-top: 1px solid var(--border); }
+  .stream {
+    width: var(--content-width);
+    margin-inline: auto;
+    border-top: 1px solid var(--border);
+  }
   .stream article { --avatar: 2rem; --gap: .6rem; }
   .stream h2 { font-size: 1.25rem; }
 }

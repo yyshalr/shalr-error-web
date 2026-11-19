@@ -46,3 +46,35 @@ test("the full feed can be read without JavaScript", async () => {
   assert.equal(await page.getByRole("button").count(), 0);
   await page.close();
 });
+
+test("the edge sidebar responds to pointer proximity and supports keyboard navigation", async () => {
+  const page = await browser.newPage({ viewport: { width: 1597, height: 862 }, reducedMotion: "no-preference" });
+  await page.goto(new URL("browse/index.html", home).href);
+  await page.evaluate(() => document.fonts.ready);
+  const rail = page.locator(".line-sidebar");
+  const [left, feed, right] = await Promise.all([
+    rail.boundingBox(), page.locator(".stream").boundingBox(), page.locator(".directory").boundingBox(),
+  ]);
+  assert.equal(left.x, 0);
+  assert.ok(left.x + left.width <= feed.x && feed.x + feed.width <= right.x);
+
+  const links = rail.getByRole("link");
+  const labels = rail.locator(".line-label");
+  const initial = await labels.evaluateAll(items => items.slice(0, 2).map(item => item.getBoundingClientRect().x));
+  assert.equal(initial.length, 2);
+  await links.first().hover();
+  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(0, 2)
+    .every((item, i) => item.getBoundingClientRect().x > positions[i] + 1), initial);
+  await page.mouse.move(feed.x + 10, 0);
+  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(0, 2)
+    .every((item, i) => Math.abs(item.getBoundingClientRect().x - positions[i]) < .1), initial);
+
+  await links.first().focus();
+  await page.keyboard.press("Tab");
+  const second = links.nth(1);
+  assert.ok(await second.evaluate(link => document.activeElement === link));
+  const target = await second.evaluate(link => link.href);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(target);
+  await page.close();
+});
