@@ -10,6 +10,33 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] }); });
 after(async () => { await browser?.close(); });
 
+test("page entry assembles visible components once and respects reduced motion", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const svg = document.querySelector("#entry-shards")?.ownerSVGElement;
+      if (svg) {
+        svg.pauseAnimations();
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+  for (const [url, target] of [[home, ".status-copy"], [new URL("browse/index.html", home).href, "#fracture"]]) {
+    await page.goto(url);
+    assert.ok(await page.locator(target).evaluate(el => el.classList.contains("is-assembling")));
+    assert.equal(await page.locator("#entry-shards feOffset").count(), 4);
+    await page.locator("#entry-shards").evaluate(filter => filter.ownerSVGElement.unpauseAnimations());
+    await page.waitForFunction(() => !document.querySelector("#entry-shards, .is-assembling"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    assert.equal(await page.locator("#entry-shards, .is-assembling").count(), 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    assert.equal(await page.locator("#entry-shards").count(), 0);
+  }
+  await page.close();
+});
+
 test("browse links to the original homepage and filters its feed at phone width", async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, reducedMotion: "reduce" });
   await page.goto(home);
