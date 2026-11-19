@@ -22,12 +22,8 @@ const entries = records.map((record, i) => {
 });
 directory.querySelector("ol").append(...entries);
 directory.hidden = false;
-const counts = new Map([["全部", records.length]]);
-for (const { dataset } of records) {
-  counts.set(dataset.category, (counts.get(dataset.category) || 0) + 1);
-}
-
-for (const [category, count] of counts) {
+for (const category of ["全部", "小Linux", "Live2D", "网站/前端", "硬件拆解", "其他"]) {
+  const count = category === "全部" ? records.length : records.filter(post => post.dataset.category === category).length;
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = category;

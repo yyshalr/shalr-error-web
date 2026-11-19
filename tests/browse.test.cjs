@@ -5,6 +5,7 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 const home = process.env.HOME_PAGE_URL || pathToFileURL(resolve(__dirname, "../index.html")).href;
+const categories = ["小Linux", "Live2D", "网站/前端", "硬件拆解", "其他"];
 let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] }); });
 after(async () => { await browser?.close(); });
@@ -12,6 +13,8 @@ after(async () => { await browser?.close(); });
 test("browse links to the original homepage and filters its feed at phone width", async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, reducedMotion: "reduce" });
   await page.goto(home);
+  const homeFilters = await page.locator("#incidents .filter-strip button:not(.more-incidents)").allTextContents();
+  assert.deepEqual(homeFilters, ["全部", ...categories]);
   assert.equal(await page.locator("#incidents").getByRole("link", { name: "浏览", exact: true }).count(), 0);
   await page.locator(".hero").getByRole("link", { name: "事故档案", exact: true }).click();
   const nav = page.getByRole("navigation", { name: "主导航" });
@@ -31,12 +34,16 @@ test("browse links to the original homepage and filters its feed at phone width"
       style.overflowX === "hidden" && label.scrollWidth > label.clientWidth;
   }));
   assert.ok(clipped.some(Boolean));
+  const buttons = page.getByRole("group", { name: "筛选事故记录" }).getByRole("button");
+  assert.deepEqual(await buttons.allTextContents(), homeFilters.map(name => name + (name === "全部" ? 5 : 1)));
   assert.equal(await page.getByRole("button", { name: "全部", pressed: true }).count(), 1);
-  for (const [category, expected] of [["动态影像", 3], ["画面实验", 1], ["循环实验", 1], ["全部", 5]]) {
+  for (const category of [...categories, "全部"]) {
+    const expected = category === "全部" ? 5 : 1;
     await page.getByRole("button", { name: category, exact: true }).click();
     assert.equal(await page.getByRole("button", { pressed: true }).count(), 1);
     assert.equal(await page.getByRole("button", { name: category, pressed: true }).count(), 1);
     assert.equal(await shown.count(), expected);
+    assert.deepEqual(await page.locator(".line-title:visible").allTextContents(), await shown.getByRole("heading").allTextContents());
     if (category !== "全部") {
       assert.deepEqual(await shown.evaluateAll(items => items.map(item => item.dataset.category)), Array(expected).fill(category));
     }
@@ -62,7 +69,7 @@ test("posts and images retain the unfiltered width in every category", async () 
   const dimensions = () => page.getByRole("article").first().evaluate(post =>
     [post.getBoundingClientRect().width, post.querySelector(".media").getBoundingClientRect().width]);
   const all = await dimensions();
-  for (const name of ["动态影像", "画面实验", "循环实验", "全部"]) {
+  for (const name of [...categories, "全部"]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.deepEqual(await dimensions(), all, name);
   }
@@ -124,7 +131,7 @@ test("the current sidebar link follows the nearest visible post as the page scro
   }
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expectCurrent(ids.at(-1));
-  await page.getByRole("button", { name: "循环实验", exact: true }).click();
+  await page.getByRole("button", { name: "Live2D", exact: true }).click();
   const only = await page.getByRole("article").getAttribute("id");
   await expectCurrent("#" + only);
   await page.close();
