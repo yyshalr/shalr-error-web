@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Shalr Sans SC";
+  src: url("fonts/medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 .browse {
   --bar-height: 4.25rem;
   --border: #dfe5df;
@@ -76,7 +82,7 @@
   content: "";
   position: absolute;
   left: 0;
-  height: 1px;
+  height: 2px;
   background-color: #819086;
   transform-origin: left center;
 }
@@ -96,11 +102,13 @@
   display: inline-flex;
   align-items: baseline;
   gap: .5em;
+  font-size: .9375rem;
+  font-weight: 500;
   color: color-mix(in srgb, var(--green) calc(var(--effect, 0) * 100%), var(--muted));
   transform: translateX(calc(var(--effect, 0) * var(--shift)));
   line-height: 1.4;
 }
-.line-index { font: .8em ui-monospace, monospace; opacity: calc(.65 + var(--effect, 0) * .35); }
+.line-index { font-size: .8em; font-variant-numeric: tabular-nums; opacity: calc(.65 + var(--effect, 0) * .35); }
 @media (prefers-reduced-motion: reduce) {
   .line-sidebar { --shift: 0px; }
   .line-sidebar a::before, .line-sidebar li:has(~ li:not([hidden])) a::after { transform: none; }
