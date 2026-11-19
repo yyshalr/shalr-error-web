@@ -6,9 +6,39 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const count = 12;
   let selected = buttons.find(button => button.getAttribute("aria-pressed") === "true");
+  let hovered = null;
   let departure;
   let drops = [];
   let svg, ink, frame;
+
+  function updateHover() {
+    const visible = hovered && hovered !== selected;
+    if (visible) {
+      const opacity = getComputedStyle(filters, "::before").opacity;
+      filters.toggleAttribute("data-hover-glide", Number(opacity) > .01);
+      filters.style.setProperty("--hover-x", hovered.offsetLeft + "px");
+      filters.style.setProperty("--hover-y", hovered.offsetTop + "px");
+      filters.style.setProperty("--hover-w", hovered.offsetWidth + "px");
+      filters.style.setProperty("--hover-h", hovered.offsetHeight + "px");
+    }
+    filters.toggleAttribute("data-hover", !!visible);
+  }
+
+  function clearHover() {
+    hovered = null;
+    updateHover();
+  }
+
+  filters.addEventListener("pointerover", event => {
+    if (event.pointerType === "touch") return clearHover();
+    const button = event.target.closest("button");
+    const next = buttons.includes(button) && !button.disabled ? button : null;
+    if (next === hovered) return;
+    hovered = next;
+    updateHover();
+  });
+  filters.addEventListener("pointerleave", clearHover);
+  filters.addEventListener("pointercancel", clearHover);
 
   // Adjacent rounded segments form one pill at rest and separate in flight.
   function segment(button, i) {
@@ -112,8 +142,13 @@
     const next = event.target.closest("button");
     if (!buttons.includes(next) || next === selected) return;
     selected = next;
+    updateHover();
     if (!reduced.matches) start(next);
   });
-  window.addEventListener("resize", finish);
+  window.addEventListener("resize", () => {
+    finish();
+    if (hovered && !hovered.matches(":hover")) hovered = null;
+    updateHover();
+  });
   reduced.addEventListener("change", finish);
 })();

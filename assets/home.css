@@ -142,7 +142,27 @@ h3 { font-size: var(--body); line-height: 1.4; letter-spacing: -.025em; }
 .filter-strip .more-incidents { margin-left: auto; font-weight: 400; padding-right: 0; }
 .filter-strip button:enabled { cursor: pointer; }
 .filter-strip .more-incidents:enabled:is(:hover, :focus-visible) { font-weight: 700; }
-[data-category-motion] { position: relative; }
+[data-category-motion] { position: relative; isolation: isolate; }
+[data-category-motion]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: var(--hover-w, 0px);
+  height: var(--hover-h, 0px);
+  transform: translate(var(--hover-x, 0px), var(--hover-y, 0px));
+  border-radius: 999px;
+  background: rgb(24 24 27 / 6%);
+  opacity: 0;
+  pointer-events: none;
+}
+[data-category-motion][data-hover]::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-category-motion]::before { transition: opacity .22s ease-out; }
+  [data-category-motion][data-hover-glide]::before {
+    transition: transform .26s cubic-bezier(.16, 1, .3, 1), width .26s ease-out, height .26s ease-out, opacity .22s ease-out;
+  }
+}
 [data-category-motion].is-flowing > button[aria-pressed="true"] { color: var(--ink); background: transparent; }
 [data-category-motion] .goo-mask, [data-category-motion] .goo-ink {
   position: absolute;

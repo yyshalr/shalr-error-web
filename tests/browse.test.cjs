@@ -62,6 +62,40 @@ test("the full feed can be read without JavaScript", async () => {
   await page.close();
 });
 
+test("a hover pill follows category buttons on both pages without filtering", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  for (const url of [new URL("#incidents", home).href, new URL("browse/index.html", home).href]) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const filters = page.locator("[data-category-motion]");
+    const active = filters.getByRole("button", { name: "全部", pressed: true });
+    const shown = page.getByRole("article");
+    const titles = await shown.getByRole("heading").allTextContents();
+    for (const name of ["小Linux", "网站/前端"]) {
+      const button = filters.getByRole("button", { name, exact: true });
+      await button.hover();
+      const bounds = await button.evaluate(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]);
+      await page.waitForFunction(([x, y, w, h]) => {
+        const pill = getComputedStyle(document.querySelector("[data-category-motion]"), "::before");
+        const { m41, m42 } = new DOMMatrix(pill.transform);
+        return pill.opacity === "1" && m41 === x && m42 === y && parseFloat(pill.width) === w &&
+          parseFloat(pill.height) === h && parseFloat(pill.borderRadius) >= h / 2;
+      }, bounds);
+      assert.equal(await active.count(), 1);
+      assert.deepEqual(await shown.getByRole("heading").allTextContents(), titles);
+    }
+    const waitHidden = () => page.waitForFunction(() =>
+      getComputedStyle(document.querySelector("[data-category-motion]"), "::before").opacity === "0");
+    await active.hover();
+    await waitHidden();
+    await filters.getByRole("button", { name: "小Linux", exact: true }).hover();
+    await page.waitForSelector("[data-category-motion][data-hover]");
+    await page.mouse.move(0, 0);
+    await waitHidden();
+  }
+  await page.close();
+});
+
 test("filter changes take effect during liquid motion and honor reduced motion", async () => {
   const page = await browser.newPage({ reducedMotion: "no-preference" });
   await page.goto(new URL("browse/index.html", home).href);

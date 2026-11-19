@@ -134,7 +134,6 @@
   color: var(--ink);
   white-space: nowrap;
 }
-.categories button:hover { background: #eaf0eb; }
 .categories button[aria-pressed="true"] { color: white; background: var(--ink); font-weight: 700; }
 .categories button span { font-size: var(--caption); font-variant-numeric: tabular-nums; }
 .stream {
