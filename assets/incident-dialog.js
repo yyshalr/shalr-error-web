@@ -16,6 +16,11 @@ document.addEventListener("click", event => {
   detailFrame.src = link.href;
   incidentDialog.append(detailFrame);
   incidentDialog.showModal();
+  // Escape can make a pointer-opened link match :focus-visible when the dialog restores focus.
+  if (event.detail > 0) {
+    link.setAttribute("data-pointer-return", "");
+    link.addEventListener("blur", () => link.removeAttribute("data-pointer-return"), { once: true });
+  }
 });
 
 incidentDialog.addEventListener("click", event => {

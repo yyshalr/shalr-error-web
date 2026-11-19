@@ -10,6 +10,33 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
+test("returning to a mouse-opened post leaves no ring; tabbing back shows keyboard focus", async () => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(browse);
+  const link = page.locator("#fracture .record-link");
+  const dialog = page.getByRole("dialog");
+  const outline = () => link.evaluate(el => getComputedStyle(el).outlineStyle);
+  for (const closeWithEscape of [false, true]) {
+    await link.click();
+    await dialog.waitFor();
+    if (closeWithEscape) await page.keyboard.press("Escape");
+    else await dialog.getByRole("button", { name: "关闭详情" }).click();
+    await page.waitForFunction(() => !document.querySelector("dialog iframe"));
+    assert.ok(await link.evaluate(el => el === document.activeElement));
+    assert.equal(await outline(), "none");
+  }
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  assert.ok(await link.evaluate(el => el === document.activeElement));
+  assert.equal(await outline(), "solid");
+  await page.keyboard.press("Enter");
+  await dialog.waitFor();
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("dialog iframe"));
+  assert.equal(await outline(), "solid");
+  await page.close();
+});
+
 test("opening a filtered record shows its image followed by its timeline, then returns focus", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(browse);
