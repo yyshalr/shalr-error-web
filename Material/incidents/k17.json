@@ -1,11 +1,11 @@
 {
   "title": "K17 卡在了半空",
-  "category": "小Linux",
+  "tag": "小Linux",
   "author": "shalr",
   "date": "2026-11-19",
   "order": 30,
   "summary": "四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。",
-  "tags": ["小Linux", "终端", "K17"],
+  "tags": ["终端", "K17"],
   "image": {
     "file": "terminal.webp",
     "alt": "方块阵列前的终端显示 K17 的检查结果，正等待输入密码",

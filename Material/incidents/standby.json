@@ -1,11 +1,11 @@
 {
   "title": "待机画面里，谁眨了两次眼？",
-  "category": "Live2D",
+  "tag": "Live2D",
   "author": "shalr",
   "date": "2026-11-19",
   "order": 40,
   "summary": "把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。",
-  "tags": ["Live2D", "待机循环", "眨眼"],
+  "tags": ["待机循环", "眨眼"],
   "image": {
     "file": "standby.webp",
     "alt": "趴在桌边的蓝眼角色，正把手放在像素小装置上",

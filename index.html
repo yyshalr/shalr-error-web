@@ -7,12 +7,14 @@
   <meta name="description" content="error.shalr 实验档案，收录奇思妙想实验室里的失误、意外和偶尔成功的修复。">
   <title>error.shalr · 奇思妙想实验室</title>
   <link rel="icon" href="Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/home.css?v=4aed2c86">
+  <link rel="stylesheet" href="assets/home.css?v=b6088ea2">
+  <link rel="stylesheet" href="assets/incident-dialog.css?v=889b363d">
+  <script defer src="assets/incident-dialog.js?v=01f62553"></script>
   <script defer src="assets/vendor/morphicons-dom.min.js"></script>
-  <script defer src="assets/home.js?v=82dd2d69"></script>
+  <script defer src="assets/home.js?v=b76f73e2"></script>
   <script defer src="assets/category-motion.js?v=510d6fb6"></script>
   <script defer src="assets/scrambled-text.js?v=b3c132f0"></script>
-  <script defer src="assets/page-entry.js?v=5ead3555"></script>
+  <script defer src="assets/page-entry.js?v=0c02114f"></script>
 </head>
 <body id="top">
   <a class="skip" href="#incidents">跳至事故现场</a>
@@ -58,81 +60,82 @@
           <button type="button" aria-pressed="false" aria-controls="incident-list" disabled>网站/前端</button>
           <button type="button" aria-pressed="false" aria-controls="incident-list" disabled>硬件拆解</button>
           <button type="button" aria-pressed="false" aria-controls="incident-list" disabled>其他</button>
-          <button class="more-incidents" type="button" aria-controls="incident-list" disabled>点击查看更多</button>
+          <a class="more-incidents" href="browse/index.html">点击查看更多</a>
         </div>
         <div class="accordion-gallery" id="incident-list" role="region" aria-label="事故记录">
-          <article class="gallery-panel" data-category="小Linux">
-            <img src="assets/images/terminal.webp" alt="白色方块上方，终端正等待输入密码" width="640" height="360" loading="lazy">
-            <button class="gallery-toggle" type="button" aria-labelledby="k17-title" aria-controls="k17-detail" hidden></button>
-            <div class="gallery-caption">
-              <h3 id="k17-title">K17 卡在了半空</h3>
-              <div id="k17-detail">
-                <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
-                <div class="gallery-meta">
-                  <p class="record-meta"><span>#动态影像</span> <span>#V1分镜</span></p>
-                  <span class="record-stamp">00:02</span>
-                </div>
-              </div>
-            </div>
-          </article>
+          <!-- records:start -->
           <article class="gallery-panel" data-category="硬件拆解">
             <img src="assets/images/fracture.webp" alt="桌面窗口里，反应堆的承板和白色方块散落一地" width="640" height="360" loading="lazy">
-            <button class="gallery-toggle" type="button" aria-labelledby="fracture-title" aria-controls="fracture-detail" hidden></button>
+            <a class="gallery-toggle record-link" href="browse/incidents/fracture/index.html" aria-labelledby="fracture-title"></a>
             <div class="gallery-caption">
               <h3 id="fracture-title">只把升程加了两毫米</h3>
               <div id="fracture-detail">
                 <p>保存，热更新，方块重新升起。片刻之后，一整排承板开始松动。</p>
                 <div class="gallery-meta">
-                  <p class="record-meta"><span>#动态影像</span> <span>#V1分镜</span></p>
-                  <span class="record-stamp">00:11</span>
+                  <p class="record-meta"><span>#硬件拆解</span></p>
+                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
                 </div>
               </div>
             </div>
           </article>
           <article class="gallery-panel" data-category="其他">
-            <img src="assets/images/forest.webp" alt="林间树影下的人物与猫" width="640" height="360" loading="lazy">
-            <button class="gallery-toggle" type="button" aria-labelledby="forest-title" aria-controls="forest-detail" hidden></button>
+            <img src="assets/images/forest.webp" alt="林间树影下，两位女孩身旁围着几只猫" width="640" height="360" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/forest/index.html" aria-labelledby="forest-title"></a>
             <div class="gallery-caption">
               <h3 id="forest-title">树影比风早到了一帧</h3>
               <div id="forest-detail">
                 <p>试着把风声往前挪一点。对齐第一片叶子时，才发现猫已经醒了。</p>
                 <div class="gallery-meta">
-                  <p class="record-meta"><span>#画面实验</span> <span>#树影</span></p>
-                  <span class="record-stamp">示例记录</span>
+                  <p class="record-meta"><span>#其他</span></p>
+                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="小Linux">
+            <img src="assets/images/terminal.webp" alt="方块阵列前的终端显示 K17 的检查结果，正等待输入密码" width="640" height="360" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/k17/index.html" aria-labelledby="k17-title"></a>
+            <div class="gallery-caption">
+              <h3 id="k17-title">K17 卡在了半空</h3>
+              <div id="k17-detail">
+                <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#小Linux</span></p>
+                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
                 </div>
               </div>
             </div>
           </article>
           <article class="gallery-panel" data-category="Live2D">
-            <img src="assets/images/standby.webp" alt="趴在桌边的蓝眼角色与像素小装置" width="640" height="360" loading="lazy">
-            <button class="gallery-toggle" type="button" aria-labelledby="standby-title" aria-controls="standby-detail" hidden></button>
+            <img src="assets/images/standby.webp" alt="趴在桌边的蓝眼角色，正把手放在像素小装置上" width="640" height="360" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/standby/index.html" aria-labelledby="standby-title"></a>
             <div class="gallery-caption">
               <h3 id="standby-title">待机画面里，谁眨了两次眼？</h3>
               <div id="standby-detail">
                 <p>把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。</p>
                 <div class="gallery-meta">
-                  <p class="record-meta"><span>#循环实验</span> <span>#待机</span></p>
-                  <span class="record-stamp">示例记录</span>
+                  <p class="record-meta"><span>#Live2D</span></p>
+                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
                 </div>
               </div>
             </div>
           </article>
           <article class="gallery-panel" data-category="网站/前端">
             <img src="assets/images/restore.webp" alt="散开的白色方块与承板正在回到原位" width="960" height="540" loading="lazy">
-            <button class="gallery-toggle" type="button" aria-labelledby="restore-title" aria-controls="restore-detail" hidden></button>
+            <a class="gallery-toggle record-link" href="browse/incidents/restore/index.html" aria-labelledby="restore-title"></a>
             <div class="gallery-caption">
               <h3 id="restore-title">回车之后，碎片归位</h3>
               <div id="restore-detail">
                 <p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p>
                 <div class="gallery-meta">
-                  <p class="record-meta"><span>#动态影像</span> <span>#V1分镜</span></p>
-                  <span class="record-stamp">00:17</span>
+                  <p class="record-meta"><span>#网站/前端</span></p>
+                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
                 </div>
               </div>
             </div>
           </article>
+          <!-- records:end -->
         </div>
-        <div class="gallery-pages" role="group" aria-label="事故记录分页" hidden></div>
       </div>
     </section>
 
@@ -159,5 +162,11 @@
       </div>
     </section>
   </main>
+  <dialog class="incident-modal" aria-label="事故详情">
+    <div class="incident-toolbar">
+      <p>事故现场 <span aria-hidden="true">/</span> <strong>事故详情</strong></p>
+      <form method="dialog"><button class="incident-close" aria-label="关闭详情" autofocus>×</button></form>
+    </div>
+  </dialog>
 </body>
 </html>

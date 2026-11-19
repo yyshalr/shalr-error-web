@@ -10,108 +10,81 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
-test("incident panels reveal their records on hover, focus and touch", async () => {
-  const desktop = await browser.newPage({ viewport: { width: 1621, height: 883 }, reducedMotion: "reduce" });
-  await desktop.goto(entry + "#incidents");
-
-  const gallery = desktop.locator("#incident-list");
-  const panels = gallery.locator("article");
-  const buttons = gallery.getByRole("button");
-  assert.equal(await panels.count(), 5);
-  assert.equal(await buttons.count(), 5);
-  const hovered = buttons.nth(1);
-  assert.equal(await hovered.getAttribute("aria-expanded"), "false");
-  await hovered.hover();
-  assert.equal(await hovered.getAttribute("aria-expanded"), "true");
-  assert.ok((await panels.nth(1).boundingBox()).width > (await panels.first().boundingBox()).width);
-  await desktop.mouse.move(0, 0);
-  await buttons.first().focus();
-  assert.equal(await buttons.first().getAttribute("aria-expanded"), "true");
-  assert.equal(await hovered.getAttribute("aria-expanded"), "false");
-  await desktop.close();
-
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
-  await mobile.goto(entry + "#incidents");
-  const controls = mobile.locator("#incident-list article button");
-  for (const index of [1, 3]) {
-    const control = controls.nth(index);
-    await control.tap();
-    assert.equal(await control.getAttribute("aria-expanded"), "true");
-    assert.equal(await mobile.locator('#incident-list button[aria-expanded="true"]').count(), 1);
-    const detail = mobile.locator("#" + await control.getAttribute("aria-controls"));
-    assert.ok(await detail.isVisible());
-    assert.match(await detail.innerText(), /\p{Script=Han}/u);
+test("gallery links preview on hover and focus, then open the detail in one tap or Enter", async () => {
+  for (const touch of [false, true]) {
+    const page = await browser.newPage({
+      viewport: touch ? { width: 390, height: 844 } : { width: 1621, height: 883 },
+      isMobile: touch, hasTouch: touch, reducedMotion: "reduce",
+    });
+    await page.goto(entry + "#incidents");
+    const gallery = page.locator("#incident-list");
+    const links = gallery.getByRole("link");
+    assert.equal(await links.count(), 5);
+    const first = links.first();
+    if (!touch) {
+      await links.nth(1).hover();
+      const panels = gallery.locator("article");
+      assert.ok((await panels.nth(1).boundingBox()).width > (await panels.first().boundingBox()).width);
+      await first.focus();
+      assert.equal(await gallery.locator(".is-open h3").getAttribute("id"), await first.getAttribute("aria-labelledby"));
+      await page.keyboard.press("ArrowLeft");
+      assert.ok(await links.last().evaluate(el => el === document.activeElement));
+      await page.keyboard.press("ArrowRight");
+      assert.ok(await first.evaluate(el => el === document.activeElement));
+    }
+    const titleId = await first.getAttribute("aria-labelledby");
+    const title = await page.locator("#" + titleId).textContent();
+    await first.scrollIntoViewIfNeeded();
+    const scrollBefore = await page.evaluate(() => scrollY);
+    if (touch) await first.tap();
+    else await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "事故详情" });
+    await dialog.frameLocator("iframe").getByRole("heading", { level: 1, name: title }).waitFor();
+    if (touch) await dialog.getByRole("button", { name: "关闭详情" }).tap();
+    else await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    assert.equal(page.url(), entry + "#incidents");
+    assert.equal(await page.evaluate(() => scrollY), scrollBefore);
+    assert.ok(await first.evaluate(el => el === document.activeElement));
+    await page.close();
   }
-  await mobile.close();
 });
 
-test("the gallery shows one page control for every five records and keeps keyboard navigation on the current page", async () => {
-  for (const count of [1, 5, 9]) {
+test("the gallery caps each category at five, keeps its order and links to the full archive", async () => {
+  for (const count of [0, 1, 9]) {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     await page.addInitScript(count => {
-      // Supply records after parsing the markup and before the deferred homepage script.
       document.addEventListener("readystatechange", () => {
         if (document.readyState !== "interactive") return;
         const gallery = document.querySelector("#incident-list");
-        const sample = gallery.firstElementChild.outerHTML;
-        gallery.innerHTML = Array.from({ length: count }, (_, i) =>
-          sample.replace(/\b(id|aria-labelledby|aria-controls)="([^"]+)"/g, `$1="$2-${i}"`)
-        ).join("");
-        if (count > 5) {
-          gallery.children[0].dataset.category = "其他";
-          gallery.children[2].dataset.category = "其他";
-        }
+        const sample = gallery.firstElementChild;
+        const records = Array.from({ length: count }, (_, i) => {
+          const panel = sample.cloneNode(true);
+          panel.dataset.category = i < 2 ? "其他" : "小Linux";
+          panel.querySelector("h3").id = "fixture-" + i;
+          panel.querySelector("a").setAttribute("aria-labelledby", "fixture-" + i);
+          return panel;
+        });
+        gallery.replaceChildren(...records);
       });
     }, count);
     await page.goto(entry);
-    const gallery = page.locator("#incident-list");
-    const panels = gallery.locator("article:visible");
-    const buttons = gallery.getByRole("button");
-    const dots = page.locator(".gallery-pages button");
-    const currentDot = page.locator('.gallery-pages button[aria-current="page"]');
-    const more = page.locator(".more-incidents");
-    const pageCount = Math.ceil(count / 5);
-    assert.equal(await dots.count(), pageCount);
-    assert.equal(await more.isEnabled(), pageCount > 1);
-    const recordIds = () => buttons.evaluateAll(els => els.map(el => el.getAttribute("aria-controls")));
-    const firstPage = await recordIds();
-    const visited = [];
-    for (let i = 0; i < pageCount; i++) {
-      if (i > 0) await more.click();
-      const expected = Math.min(5, count - i * 5);
-      assert.equal(await panels.count(), expected);
-      assert.equal(await buttons.count(), expected);
-      assert.equal(await currentDot.count(), 1);
-      assert.equal(await dots.nth(i).getAttribute("aria-current"), "page");
-      visited.push(...await recordIds());
-      await buttons.last().focus();
-      await page.keyboard.press("ArrowRight");
-      assert.ok(await buttons.first().evaluate(el => el === document.activeElement));
-      await page.keyboard.press("ArrowLeft");
-      assert.ok(await buttons.last().evaluate(el => el === document.activeElement));
-    }
-    assert.equal(new Set(visited).size, count);
-    if (pageCount > 1) {
-      await dots.first().click();
-      assert.equal(await dots.first().getAttribute("aria-current"), "page");
-      assert.equal(await currentDot.count(), 1);
-      assert.deepEqual(await recordIds(), firstPage);
-      await page.getByRole("button", { name: "小Linux", exact: true }).click();
-      const expectedCategoryIds = visited.filter(id => !/-(0|2)$/.test(id));
-      assert.deepEqual(await recordIds(), expectedCategoryIds.slice(0, 5));
-      await page.emulateMedia({ reducedMotion: "no-preference" });
-      await more.click();
-      assert.equal(await page.locator(".goo-mask").count(), 0);
-      assert.deepEqual(await recordIds(), expectedCategoryIds.slice(5));
-      await buttons.first().focus();
-      await page.keyboard.press("ArrowRight");
-      assert.ok(await buttons.nth(1).evaluate(el => el === document.activeElement && el.getAttribute("aria-expanded") === "true"));
-      await page.getByRole("button", { name: "全部", exact: true }).click();
-      assert.deepEqual(await recordIds(), firstPage);
-    }
+    const panels = page.locator("#incident-list article");
+    const ids = () => panels.locator("h3").evaluateAll(titles => titles.map(title => title.id));
+    const initial = await ids();
+    assert.equal(initial.length, Math.min(5, count));
+    await page.getByRole("button", { name: "其他", exact: true }).click();
+    assert.equal(await panels.count(), Math.min(2, count));
+    await page.getByRole("button", { name: "小Linux", exact: true }).click();
+    assert.equal(await panels.count(), Math.max(0, Math.min(5, count - 2)));
+    assert.ok(await panels.evaluateAll(items => items.every(item => item.dataset.category === "小Linux")));
+    await page.getByRole("button", { name: "全部", exact: true }).click();
+    assert.deepEqual(await ids(), initial);
     if (count === 1) {
-      assert.ok((await panels.first().boundingBox()).width > (await gallery.boundingBox()).width * .9);
+      assert.ok((await panels.first().boundingBox()).width > (await page.locator("#incident-list").boundingBox()).width * .9);
     }
+    await page.getByRole("link", { name: "点击查看更多" }).click();
+    await page.waitForURL(new URL("browse/index.html", entry).href);
     await page.close();
   }
 });
@@ -123,9 +96,14 @@ test("the homepage contains just the cover, incident list and about section", as
     sections.map(section => section.getAttribute("aria-labelledby"))), ["status-title", "incidents-title", "about-title"]);
   assert.equal(await page.locator('nav, [role="navigation"], #chains, a[href="#chains"]').count(), 0);
   assert.equal(await page.locator("footer").count(), 0);
-  assert.equal(await page.locator(".filter-strip button:disabled").count(), 7);
+  assert.equal(await page.locator(".filter-strip button:disabled").count(), 6);
   assert.equal(await page.locator(".filter-strip button:enabled").count(), 0);
-  assert.equal(await page.locator("#incident-list article:visible").count(), 5);
+  const gallery = page.locator("#incident-list");
+  assert.equal(await gallery.locator("article:visible").count(), Math.min(5, await gallery.locator("article").count()));
+  await gallery.evaluate(list => {
+    while (list.childElementCount < 7) list.append(list.firstElementChild.cloneNode(true));
+  });
+  assert.equal(await gallery.locator("article:visible").count(), 5);
   const about = page.locator("#about");
   await about.scrollIntoViewIfNeeded();
   const aboutText = await about.innerText();
@@ -138,11 +116,23 @@ test("the homepage contains just the cover, incident list and about section", as
     await img.decode();
     return img.naturalWidth > 0;
   }));
+  const link = page.locator("#incident-list .record-link").first();
+  const detailURL = await link.evaluate(el => el.href);
+  await link.click();
+  await page.waitForURL(detailURL);
+  await page.getByRole("heading", { level: 1 }).waitFor();
   await page.close();
 });
 
 test("homepage category controls filter the gallery with liquid motion", async () => {
   const page = await browser.newPage({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    document.addEventListener("readystatechange", () => {
+      if (document.readyState === "interactive") {
+        window.catalogCategories = Array.from(document.querySelectorAll("#incident-list article"), item => item.dataset.category);
+      }
+    });
+  });
   await page.goto(entry + "#incidents");
   const strip = page.getByRole("group", { name: "事故分类与更多记录" });
   const categories = strip.locator(":scope > button[aria-pressed]");
@@ -150,13 +140,14 @@ test("homepage category controls filter the gallery with liquid motion", async (
   assert.deepEqual(await categories.allTextContents(), names);
   const panels = page.locator("#incident-list article");
   const order = await panels.evaluateAll(items => items.map(item => item.dataset.category));
+  const catalog = await page.evaluate(() => window.catalogCategories);
   for (const name of names.slice(1)) {
     const button = strip.getByRole("button", { name, exact: true });
     await button.click();
     assert.equal(await button.getAttribute("aria-pressed"), "true");
-    assert.equal(await panels.count(), 1);
-    assert.equal(await panels.getAttribute("data-category"), name);
-    assert.equal(await strip.locator(":scope > .more-incidents").isDisabled(), true);
+    const count = Math.min(5, catalog.filter(category => category === name).length);
+    assert.deepEqual(await panels.evaluateAll(items => items.map(item => item.dataset.category)), Array(count).fill(name));
+    assert.equal(await strip.getByRole("link", { name: "点击查看更多" }).getAttribute("href"), "browse/index.html");
     if (name === "小Linux") {
       await strip.locator(".goo-mask").waitFor({ state: "attached" });
       await page.emulateMedia({ reducedMotion: "reduce" });

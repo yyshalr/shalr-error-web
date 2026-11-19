@@ -2,7 +2,7 @@
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const selector = [
     ".brand, .status-label, .status-copy > *, .film, .sound, .archive-link",
-    ".section-head > *, .filter-strip > button, .gallery-panel > img, .gallery-pages button",
+    ".section-head > *, .filter-strip > button, .more-incidents, .gallery-panel > img",
     ".gallery-caption h3, .gallery-caption h3 + div > p, .record-meta span, .record-stamp",
     ".about-columns > img, .about-copy p, .wordmark, .masthead nav a, .line-sidebar a",
     ".directory h1, .intro, .categories > button, .byline > *, .stream article > :not(.byline)",

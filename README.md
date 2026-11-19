@@ -7,10 +7,10 @@
 | 区域 | 内容与交互 |
 | --- | --- |
 | 视频封面 | V1 短片《一次成功的修复》默认静音循环播放。鼠标靠近「一切正常」时，文字短暂扰动。左下角切换声音，右下角「事故档案」直达浏览页。 |
-| 事故现场 | 手风琴画廊支持悬停、方向键和触屏点按。加载时打乱记录顺序，再按所选分类分页，每页最多 5 条。有多页时可点页码或「点击查看更多」翻页。 |
+| 事故现场 | 加载时打乱记录顺序，每个分类最多预览 5 条。悬停或用方向键可切换预览，点击卡片打开详情。「点击查看更多」进入完整浏览页。 |
 | 关于本系统 | 植物线稿配实验室介绍与署名。早期「连锁反应」时间线封存在 Git 标签 `archive/chain-reaction`，供详情页开发时查阅。 |
 
-首页的卡片内容、排版和交互分别见 [index.html](index.html)、[home.css](assets/home.css) 和 [home.js](assets/home.js)。原始首页委托和设计素材分别见 [markdown/](markdown/) 和 [Material/](Material/)。
+首页卡片取自[事故记录](Material/incidents/)。[首页样式](assets/home.css)和[交互脚本](assets/home.js)负责展示。原始首页委托和设计素材分别见 [markdown/](markdown/) 和 [Material/](Material/)。
 
 ## 浏览页
 
@@ -20,13 +20,25 @@
 - 两页共用「全部、小Linux、Live2D、网站/前端、硬件拆解、其他」六个筛选项。悬停出现胶囊背景，点选时播放液滴过渡。浏览页会把不匹配的帖子和目录项从上下向中线收起，下方内容随之上移，各分类的帖子保持等宽。[浏览页筛选](assets/browse.js) · [共用按钮动效](assets/category-motion.js)
 - 点击帖子会在原页弹出详情，主图下接该实验的「连锁反应」时间线，着色节点对应当前记录。点击关闭、遮罩或按 Esc 回到原位置。标题链接也能在新标签页打开完整的静态详情。
 
-## 维护事故详情
+## 从上传许可添加帖子
 
-每条事故在 [Material/incidents/](Material/incidents/) 下有一个 JSON，文件名决定详情地址，例如 `k17.json` 对应 `/browse/incidents/k17/`。参照 [K17 记录](Material/incidents/k17.json) 填写标题、分类、署名、日期、排序、标签、摘要、正文段落和主图。图片来自 `assets/images/`。
+复制[帖子上传许可.pages](帖子上传许可.pages)，填写标题、简介、发布日期（`YYYY.MM.DD`）、一个 `tag` 和一位「始作俑者」，在图片栏嵌入主图。需要时间线时，为每个节点填写日期、文字并嵌入对应图片。
 
-同一实验的记录可共用一份[时间线](Material/incidents/chains/)。`chain` 填时间线文件名（省略扩展名），`stage` 填当前节点的 `label`。单条记录可省略这两个字段。排版统一在[详情模板](templates/incident/index.html)和[详情样式](assets/incident.css)中维护。
+```sh
+npm run import:post -- "/填写后的许可路径/帖子.pages" my-post
+npm run generate
+```
 
-运行 `npm run dev` 或 `npm run build` 会从 JSON 生成浏览页列表和每条记录的详情 HTML，更新目录及分类计数。运行 `npm run generate` 可单独刷新静态文件，生成后的 `browse/` 随内容一起提交，支持离线打开。首页画廊仍由 [首页精选](index.html#incident-list)管理。
+最后一个参数是帖子的永久标识，只用小写英文、数字及分隔用的连字符。示例会生成 `Material/incidents/my-post.json`，详情地址为 `/browse/incidents/my-post/`。导入工具在 macOS 上运行，读取 `.pages` 时使用本机 Pages，也可直接传入 Pages 导出的 `.docx`。图片在文档中使用内联布局，时间线配图放在对应节点所在行或紧接的空行。许可原件保存在发布目录之外。
+
+| 许可字段 | 页面引用 |
+| --- | --- |
+| 标题、简介、主图、年份 | 首页预览、浏览页帖子与详情共用；年份按许可中的完整日期展示。 |
+| tag | 作为首页和浏览页的筛选分类，并显示在帖子和详情中。许可的「其它」在网站统一显示为「其他」。 |
+| 始作俑者 | 决定浏览页帖子与详情的署名和头像。[头像目录](assets/avatars/)按姓名保存 `小肥龙.webp`、`shalr.webp`、`小t.webp`。 |
+| 时间线 | 在详情主图下方按填写顺序展示日期、文字和图片。已有分镜记录也可共用[归档时间线](Material/incidents/chains/)。 |
+
+[生成器](scripts/generate-incidents.mjs)根据同一份记录更新首页画廊、浏览页和[详情模板](templates/incident/index.html)。运行 `npm run dev` 会监听记录变化，`npm run build` 会重新生成并构建发布目录。首页和 `browse/` 的生成结果随数据一起提交，可直接离线打开。
 
 ## 入场动效
 
@@ -60,10 +72,11 @@ Vite 把首页、浏览页、各条详情与所需本地资源写入 `dist/`。�
 
 ## 验证
 
-在已安装 Google Chrome、Node.js 和 Playwright 的环境中，从仓库根目录运行页面回归和生成器测试。
+在本机从仓库根目录运行页面、生成器与许可导入测试。页面回归使用 Google Chrome 和 Playwright。
 
 ```sh
 node --test tests/*.test.cjs tests/*.test.mjs
+python3 tests/import-post.test.py
 ```
 
-2026-11-19，本地 Vite 构建及 20 项测试通过。覆盖首页与浏览页原有交互、详情弹层、关闭后恢复焦点、窄屏连续阅读、关闭 JavaScript 后直接打开详情，以及从 JSON 生成和更新记录。手机真机尚未验收。
+2026-11-19，本地 Vite 构建、21 项页面及生成器测试、4 项导入测试通过。另在临时站点用填写并嵌图的 Pages 许可验证了三处页面引用、作者头像、时间线图序和日期。手机真机尚未验收。

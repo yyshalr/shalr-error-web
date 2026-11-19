@@ -14,12 +14,11 @@
 .incident-meta, .incident-author { display: flex; align-items: center; }
 .incident-meta { flex-wrap: wrap; gap: .35rem .85rem; margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
 .incident-author { gap: .45rem; }
-.incident-author::before {
-  content: "";
+.incident-author img {
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 50%;
-  background: #eef1eb url("images/chain-device.webp") center / cover;
+  object-fit: cover;
 }
 .incident-meta time, .chain-label { font-variant-numeric: tabular-nums; }
 .incident-copy { margin-block: clamp(1.3rem, 4vw, 2.2rem) 1.25rem; line-height: 1.85; }
@@ -54,6 +53,7 @@
 .chain-reaction [aria-current="step"]::after { border-color: var(--green); background: var(--green); }
 .chain-reaction [aria-current="step"] .chain-event { background: #f2f5f1; }
 .chain-label { padding-right: .8rem; text-align: right; color: var(--muted); font-size: .8125rem; }
+.chain-reaction li:has(time.chain-label) { --rail: 5.4rem; }
 .chain-event {
   display: grid;
   grid-template-columns: clamp(3.4rem, 18%, 6.25rem) minmax(0, 1fr);

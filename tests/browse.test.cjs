@@ -1,11 +1,13 @@
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
+const { readdirSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 const home = process.env.HOME_PAGE_URL || pathToFileURL(resolve(__dirname, "../index.html")).href;
 const categories = ["小Linux", "Live2D", "网站/前端", "硬件拆解", "其他"];
+const recordCount = readdirSync(resolve(__dirname, "../Material/incidents")).filter(name => name.endsWith(".json")).length;
 let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] }); });
 after(async () => { await browser?.close(); });
@@ -24,8 +26,8 @@ test("page entry glitches individual visible elements once and respects reduced 
   });
   const cases = [
     [home, [".brand", ".status-copy h1", ".film", ".sound"]],
-    [new URL("browse/index.html", home).href, ["#fracture h2", "#fracture .media", "#fracture strong",
-      "#fracture time", ".line-sidebar a", ".categories button"]],
+    [new URL("browse/index.html", home).href, ["#records article h2", "#records article .media",
+      "#records article strong", "#records article .post-avatar", "#records article time", ".line-sidebar a", ".categories button"]],
     [new URL("#incidents", home).href, ["#incidents-title", ".gallery-panel > img", ".gallery-panel.is-open h3"]],
   ];
   for (const [url, targets] of cases) {
@@ -60,7 +62,7 @@ test("page entry glitches individual visible elements once and respects reduced 
 test("browse links to the original homepage and filters its feed at phone width", async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, reducedMotion: "reduce" });
   await page.goto(home);
-  const homeFilters = await page.locator("#incidents .filter-strip button:not(.more-incidents)").allTextContents();
+  const homeFilters = await page.locator("#incidents .filter-strip > button[aria-pressed]").allTextContents();
   assert.deepEqual(homeFilters, ["全部", ...categories]);
   assert.equal(await page.locator("#incidents").getByRole("link", { name: "浏览", exact: true }).count(), 0);
   await page.locator(".hero").getByRole("link", { name: "事故档案", exact: true }).click();
@@ -72,7 +74,9 @@ test("browse links to the original homepage and filters its feed at phone width"
 
   const shown = page.getByRole("article");
   const titles = await shown.getByRole("heading").allTextContents();
-  assert.equal(titles.length, 5);
+  assert.equal(titles.length, recordCount);
+  const tags = await shown.evaluateAll(items => items.map(item => item.dataset.category));
+  const countFor = category => category === "全部" ? tags.length : tags.filter(tag => tag === category).length;
   const railTitles = page.locator(".line-title");
   assert.deepEqual(await railTitles.allTextContents(), titles);
   const clipped = await railTitles.evaluateAll(labels => labels.map(label => {
@@ -82,10 +86,10 @@ test("browse links to the original homepage and filters its feed at phone width"
   }));
   assert.ok(clipped.some(Boolean));
   const buttons = page.getByRole("group", { name: "筛选事故记录" }).getByRole("button");
-  assert.deepEqual(await buttons.allTextContents(), homeFilters.map(name => name + (name === "全部" ? 5 : 1)));
+  assert.deepEqual(await buttons.allTextContents(), homeFilters.map(name => name + countFor(name)));
   assert.equal(await page.getByRole("button", { name: "全部", pressed: true }).count(), 1);
   for (const category of [...categories, "全部"]) {
-    const expected = category === "全部" ? 5 : 1;
+    const expected = countFor(category);
     await page.getByRole("button", { name: category, exact: true }).click();
     assert.equal(await page.getByRole("button", { pressed: true }).count(), 1);
     assert.equal(await page.getByRole("button", { name: category, pressed: true }).count(), 1);
@@ -104,7 +108,7 @@ test("browse links to the original homepage and filters its feed at phone width"
 test("the full feed can be read without JavaScript", async () => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto(new URL("browse/index.html", home).href);
-  assert.equal(await page.getByRole("article").getByRole("heading").count(), 5);
+  assert.equal(await page.getByRole("article").getByRole("heading").count(), recordCount);
   assert.equal(await page.getByRole("button").count(), 0);
   await page.close();
 });
@@ -150,9 +154,9 @@ test("filter changes take effect during liquid motion and honor reduced motion",
   const shown = page.getByRole("article");
   const effects = page.locator(".is-flowing, .goo-mask, .goo-ink");
   await filters.getByRole("button", { name: "小Linux", exact: true }).click();
-  assert.equal(await shown.getAttribute("data-category"), "小Linux");
+  assert.equal(await shown.first().getAttribute("data-category"), "小Linux");
   await page.locator(".is-flowing").getByRole("button", { name: "其他", exact: true }).click();
-  assert.equal(await shown.getAttribute("data-category"), "其他");
+  assert.equal(await shown.first().getAttribute("data-category"), "其他");
   assert.equal(await filters.getByRole("button", { pressed: true }).count(), 1);
   assert.equal(await filters.getByRole("button", { name: "其他", pressed: true }).count(), 1);
   await effects.first().waitFor({ state: "detached" });
@@ -160,7 +164,7 @@ test("filter changes take effect during liquid motion and honor reduced motion",
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await filters.getByRole("button", { name: "Live2D", exact: true }).press("Enter");
-  assert.equal(await shown.getAttribute("data-category"), "Live2D");
+  assert.equal(await shown.first().getAttribute("data-category"), "Live2D");
   assert.equal(await effects.count(), 0);
   await page.close();
 });
@@ -184,7 +188,8 @@ test("posts and sidebar entries fold around their centers and pull the next row 
   }));
   const initial = await measure();
   const filters = page.getByRole("group", { name: "筛选事故记录" });
-  const secondCategory = await page.getByRole("article").nth(1).getAttribute("data-category");
+  const firstCategory = await page.getByRole("article").first().getAttribute("data-category");
+  const secondCategory = categories.find(category => category !== firstCategory);
   await filters.getByRole("button", { name: secondCategory, exact: true }).evaluate(button => {
     button.click();
     for (const motion of document.getAnimations()) {
@@ -277,7 +282,7 @@ test("the current sidebar link follows the nearest visible post as the page scro
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expectCurrent(ids.at(-1));
   await page.getByRole("button", { name: "Live2D", exact: true }).click();
-  const only = await page.getByRole("article").getAttribute("id");
-  await expectCurrent("#" + only);
+  const last = await page.getByRole("article").last().getAttribute("id");
+  await expectCurrent("#" + last);
   await page.close();
 });
