@@ -23,6 +23,14 @@ test("browse links to the original homepage and filters its feed at phone width"
   const shown = page.getByRole("article");
   const titles = await shown.getByRole("heading").allTextContents();
   assert.equal(titles.length, 5);
+  const railTitles = page.locator(".line-title");
+  assert.deepEqual(await railTitles.allTextContents(), titles);
+  const clipped = await railTitles.evaluateAll(labels => labels.map(label => {
+    const style = getComputedStyle(label);
+    return style.whiteSpace === "nowrap" && style.textOverflow === "ellipsis" &&
+      style.overflowX === "hidden" && label.scrollWidth > label.clientWidth;
+  }));
+  assert.ok(clipped.some(Boolean));
   assert.equal(await page.getByRole("button", { name: "全部", pressed: true }).count(), 1);
   for (const [category, expected] of [["动态影像", 3], ["画面实验", 1], ["循环实验", 1], ["全部", 5]]) {
     await page.getByRole("button", { name: category, exact: true }).click();
@@ -60,13 +68,13 @@ test("the edge sidebar responds to pointer proximity and supports keyboard navig
 
   const links = rail.getByRole("link");
   const labels = rail.locator(".line-label");
-  const initial = await labels.evaluateAll(items => items.slice(0, 2).map(item => item.getBoundingClientRect().x));
+  const initial = await labels.evaluateAll(items => items.slice(1, 3).map(item => item.getBoundingClientRect().x));
   assert.equal(initial.length, 2);
-  await links.first().hover();
-  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(0, 2)
+  await links.nth(1).hover();
+  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(1, 3)
     .every((item, i) => item.getBoundingClientRect().x > positions[i] + 1), initial);
   await page.mouse.move(feed.x + 10, 0);
-  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(0, 2)
+  await page.waitForFunction(positions => [...document.querySelectorAll(".line-label")].slice(1, 3)
     .every((item, i) => Math.abs(item.getBoundingClientRect().x - positions[i]) < .1), initial);
 
   await links.first().focus();
@@ -76,5 +84,34 @@ test("the edge sidebar responds to pointer proximity and supports keyboard navig
   const target = await second.evaluate(link => link.href);
   await page.keyboard.press("Enter");
   await page.waitForURL(target);
+  await page.close();
+});
+
+test("the current sidebar link follows the nearest visible post as the page scrolls", async () => {
+  const page = await browser.newPage({ viewport: { width: 1597, height: 862 }, reducedMotion: "reduce" });
+  await page.goto(new URL("browse/index.html", home).href);
+  await page.evaluate(() => document.fonts.ready);
+  const ids = await page.getByRole("article").evaluateAll(posts => posts.map(post => "#" + post.id));
+  const current = page.locator('.line-sidebar [aria-current="location"]');
+  async function expectCurrent(id) {
+    await page.locator(`.line-sidebar [href="${id}"][aria-current="location"]`).waitFor();
+    assert.equal(await current.count(), 1);
+  }
+  await expectCurrent(ids[0]);
+  await page.locator(".line-sidebar a").nth(1).click();
+  await expectCurrent(ids[1]);
+  const midpoint = await page.getByRole("article").evaluateAll(posts =>
+    scrollY + (posts[1].getBoundingClientRect().top + posts[2].getBoundingClientRect().top) / 2 -
+    document.querySelector(".masthead").getBoundingClientRect().bottom);
+  for (const [offset, id] of [[-4, ids[1]], [4, ids[2]], [-4, ids[1]]]) {
+    await page.evaluate(y => scrollTo(0, y), midpoint + offset);
+    await expectCurrent(id);
+    assert.equal(new URL(page.url()).hash, ids[1]);
+  }
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expectCurrent(ids.at(-1));
+  await page.getByRole("button", { name: "循环实验", exact: true }).click();
+  const only = await page.getByRole("article").getAttribute("id");
+  await expectCurrent("#" + only);
   await page.close();
 });

@@ -11,7 +11,11 @@ const entries = records.map((record, i) => {
   index.className = "line-index";
   index.setAttribute("aria-hidden", "true");
   index.textContent = String(i + 1).padStart(2, "0");
-  label.append(index, record.querySelector("h2").textContent);
+  const title = document.createElement("span");
+  title.className = "line-title";
+  title.textContent = record.querySelector("h2").textContent;
+  link.title = title.textContent;
+  label.append(index, title);
   link.append(label);
   item.append(link);
   return item;
