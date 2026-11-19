@@ -1,0 +1,7 @@
+{
+  "title": "树影与风声 · 音画同步示例",
+  "events": [
+    {"label": "调整", "title": "把风声往前挪一点", "text": "从树影开始晃动的地方回放，听风声落在哪一帧。", "image": "forest.webp"},
+    {"label": "对照", "title": "对齐第一片叶子", "text": "对齐叶片时再看树下，人物身旁的猫已经醒了。", "image": "forest.webp"}
+  ]
+}

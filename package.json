@@ -1,0 +1,13 @@
+{
+  "name": "error-shalr",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate": "node scripts/generate-incidents.mjs"
+  },
+  "devDependencies": {
+    "vite": "7.3.7"
+  }
+}

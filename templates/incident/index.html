@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} · error.shalr</title>
+  <link rel="icon" href="../../../Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/home.css?v=4aed2c86">
+  <link rel="stylesheet" href="../../../assets/incident.css?v=ab81e8d3">
+</head>
+<body class="incident-page">
+  <main class="incident-detail">
+    <article aria-labelledby="incident-title">
+      <header>
+        <h1 id="incident-title">{{TITLE}}</h1>
+        <p class="incident-meta">
+          <span class="incident-author">{{AUTHOR}}</span>
+          <time datetime="{{DATE}}">{{DATE}}</time>
+          <span>{{TAGS}}</span>
+        </p>
+      </header>
+      <div class="incident-copy">{{BODY}}</div>
+      <img class="incident-image" src="../../../assets/images/{{IMAGE}}" alt="{{ALT}}" width="{{WIDTH}}" height="{{HEIGHT}}">
+      {{TIMELINE}}
+    </article>
+  </main>
+  <script>
+    if (parent !== window) {
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") parent.postMessage("close-incident", "*");
+      });
+    }
+  </script>
+</body>
+</html>

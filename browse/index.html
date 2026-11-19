@@ -7,8 +7,8 @@
   <title>浏览 · error.shalr</title>
   <link rel="icon" href="../Material/素枘生...草-矢量Logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/home.css?v=4aed2c86">
-  <link rel="stylesheet" href="../assets/browse.css?v=685f8543">
-  <script defer src="../assets/browse.js?v=4e97e55f"></script>
+  <link rel="stylesheet" href="../assets/browse.css?v=b792eee7">
+  <script defer src="../assets/browse.js?v=9848c301"></script>
   <script defer src="../assets/category-motion.js?v=510d6fb6"></script>
   <script defer src="../assets/line-sidebar.js?v=08e2b9ff"></script>
   <script defer src="../assets/page-entry.js?v=5ead3555"></script>
@@ -32,42 +32,50 @@
       <div class="categories" data-category-motion role="group" aria-label="筛选事故记录" hidden></div>
     </div>
     <section class="stream" id="records" aria-label="事故记录" tabindex="-1">
+      <!-- records:start -->
       <article id="fracture" data-category="硬件拆解">
         <p class="byline"><strong>shalr</strong><time class="stamp" datetime="2026-11-19">2026.11.19</time></p>
-        <h2>只把升程加了两毫米</h2>
+        <h2><a class="record-link" href="incidents/fracture/index.html">只把升程加了两毫米</a></h2>
         <p>保存，热更新，方块重新升起。片刻之后，一整排承板开始松动。</p>
         <p class="tags">#硬件拆解　#升降结构　#V1分镜</p>
         <img class="media" src="../assets/images/fracture.webp" alt="桌面窗口里，反应堆的承板和白色方块散落一地" width="640" height="360">
       </article>
       <article id="forest" data-category="其他">
         <p class="byline"><strong>shalr</strong><time class="stamp" datetime="2026-11-19">2026.11.19</time></p>
-        <h2>树影比风早到了一帧</h2>
+        <h2><a class="record-link" href="incidents/forest/index.html">树影比风早到了一帧</a></h2>
         <p>试着把风声往前挪一点。对齐第一片叶子时，才发现猫已经醒了。</p>
         <p class="tags">#其他　#音画同步　#树影</p>
         <img class="media" src="../assets/images/forest.webp" alt="林间树影下，两位女孩身旁围着几只猫" width="640" height="360" loading="lazy">
       </article>
       <article id="k17" data-category="小Linux">
         <p class="byline"><strong>shalr</strong><time class="stamp" datetime="2026-11-19">2026.11.19</time></p>
-        <h2>K17 卡在了半空</h2>
+        <h2><a class="record-link" href="incidents/k17/index.html">K17 卡在了半空</a></h2>
         <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
         <p class="tags">#小Linux　#终端　#K17</p>
         <img class="media" src="../assets/images/terminal.webp" alt="方块阵列前的终端显示 K17 的检查结果，正等待输入密码" width="640" height="360" loading="lazy">
       </article>
       <article id="standby" data-category="Live2D">
         <p class="byline"><strong>shalr</strong><time class="stamp" datetime="2026-11-19">2026.11.19</time></p>
-        <h2>待机画面里，谁眨了两次眼？</h2>
+        <h2><a class="record-link" href="incidents/standby/index.html">待机画面里，谁眨了两次眼？</a></h2>
         <p>把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。</p>
         <p class="tags">#Live2D　#待机循环　#眨眼</p>
         <img class="media" src="../assets/images/standby.webp" alt="趴在桌边的蓝眼角色，正把手放在像素小装置上" width="640" height="360" loading="lazy">
       </article>
       <article id="restore" data-category="网站/前端">
         <p class="byline"><strong>shalr</strong><time class="stamp" datetime="2026-11-19">2026.11.19</time></p>
-        <h2>回车之后，碎片归位</h2>
+        <h2><a class="record-link" href="incidents/restore/index.html">回车之后，碎片归位</a></h2>
         <p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p>
         <p class="tags">#网站/前端　#状态恢复　#V1分镜</p>
         <img class="media" src="../assets/images/restore.webp" alt="散开的白色方块与承板正在回到原位" width="960" height="540" loading="lazy">
       </article>
+      <!-- records:end -->
     </section>
   </main>
+  <dialog class="incident-modal" aria-label="事故详情">
+    <div class="incident-toolbar">
+      <p>事故现场 <span aria-hidden="true">/</span> <strong>事故详情</strong></p>
+      <form method="dialog"><button class="incident-close" aria-label="关闭详情" autofocus>×</button></form>
+    </div>
+  </dialog>
 </body>
 </html>

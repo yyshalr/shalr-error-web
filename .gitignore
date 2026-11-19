@@ -1,2 +1,4 @@
 .DS_Store
 /mian.videos-all_error/
+/node_modules/
+/dist/
