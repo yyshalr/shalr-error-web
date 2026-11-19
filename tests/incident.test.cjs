@@ -10,6 +10,77 @@ let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
 
+test("details expand from the selected card and contract back to it", async () => {
+  for (const mobile of [false, true]) {
+    const page = await browser.newPage({
+      viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: mobile, hasTouch: mobile, reducedMotion: "no-preference",
+    });
+    await page.addInitScript(() => {
+      const start = document.startViewTransition.bind(document);
+      window.morphs = [];
+      document.startViewTransition = (...args) => {
+        const transition = start(...args);
+        window.morphs.push(transition.ready.then(() => {
+          const group = document.getAnimations().find(a =>
+            a.effect.pseudoElement === "::view-transition-group(incident-surface)");
+          return group.effect.getKeyframes().map(frame => {
+            const { e: x, f: y } = new DOMMatrix(frame.transform);
+            return { x, y, width: parseFloat(frame.width), height: parseFloat(frame.height) };
+          });
+        }));
+        window.morphFinished = transition.finished;
+        return transition;
+      };
+    });
+    await page.goto(mobile ? home + "#incidents" : browse);
+    const card = page.locator(mobile ? ".gallery-panel.is-open" : "#fracture");
+    const link = card.locator(".record-link");
+    const dialog = page.getByRole("dialog");
+    await link.scrollIntoViewIfNeeded();
+    const origin = await card.boundingBox();
+    if (mobile) await link.tap();
+    else await link.click();
+    await dialog.waitFor();
+    const expanded = await dialog.boundingBox();
+    await page.evaluate(() => window.morphFinished);
+    await dialog.getByRole("button", { name: "关闭详情" }).click();
+    await dialog.waitFor({ state: "hidden" });
+    await page.evaluate(() => window.morphFinished);
+    const transitions = await page.evaluate(() => Promise.all(window.morphs));
+    assert.equal(transitions.length, 2);
+    for (const [index, expected] of [[0, [origin, expanded]], [1, [expanded, origin]]]) {
+      const frames = transitions[index];
+      for (const [frame, box] of [[frames[0], expected[0]], [frames.at(-1), expected[1]]]) {
+        for (const key of ["x", "y", "width", "height"]) {
+          assert.ok(Math.abs(frame[key] - box[key]) <= 1, `${key}: ${frame[key]} vs ${box[key]}`);
+        }
+      }
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await link.click();
+    await dialog.waitFor();
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    assert.equal(await page.evaluate(() => window.morphs.length), 2);
+    await page.close();
+  }
+});
+
+test("closing during expansion leaves the next post usable", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  await page.goto(browse);
+  await page.locator("#fracture .record-link").click();
+  const dialog = page.getByRole("dialog");
+  await dialog.waitFor();
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  await page.locator("#forest .record-link").click();
+  await dialog.frameLocator("iframe").getByRole("heading", { name: "树影比风早到了一帧" }).waitFor();
+  assert.equal(await dialog.locator("iframe").count(), 1);
+  await page.close();
+});
+
 test("returning to a mouse-opened post leaves no ring; tabbing back shows keyboard focus", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(browse);
