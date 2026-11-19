@@ -54,6 +54,27 @@
   column-gap: clamp(1rem, 2vw, 2.5rem);
   align-items: start;
 }
+.fold-row {
+  --fold-duration: 420ms;
+  display: grid;
+  grid-template-rows: 1fr;
+  align-content: center;
+  overflow: clip;
+  transition: grid-template-rows var(--fold-duration) ease-in-out, visibility 0s;
+}
+.fold-row[inert] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition-delay: 0s, var(--fold-duration);
+}
+/* Keep the contents at their natural height as the row clips both edges. */
+.fold-row > div {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: center;
+  min-height: 0;
+  min-width: 0;
+}
 /* React Bits Line Sidebar — local palette and responsive dimensions. */
 .line-sidebar {
   --marker: clamp(1.25rem, 3.5vw, 3.75rem);
@@ -68,19 +89,18 @@
 }
 .line-sidebar ol {
   list-style: none;
-  margin: 0;
+  margin: calc(var(--item-gap) / -2) 0;
   padding: .4rem 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--item-gap);
 }
 .line-sidebar a {
   position: relative;
   display: block;
-  padding: .2rem var(--shift) .2rem var(--marker);
+  min-width: 0;
+  padding-block: calc(.2rem + var(--item-gap) / 2);
+  padding-inline: var(--marker) var(--shift);
   outline-offset: -2px;
 }
-.line-sidebar a::before, .line-sidebar li:has(~ li:not([hidden])) a::after {
+.line-sidebar a::before, .line-sidebar li:has(~ li:not([inert])) a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -94,8 +114,8 @@
   background-color: color-mix(in srgb, var(--green) calc(var(--effect, 0) * 100%), #819086);
   transform: scaleX(calc(.7 + var(--effect, 0) * .5));
 }
-.line-sidebar li:has(~ li:not([hidden])) a::after {
-  top: calc(100% + var(--item-gap) / 2);
+.line-sidebar li:has(~ li:not([inert])) a::after {
+  bottom: 0;
   width: calc(var(--marker) / 2);
   opacity: .5;
   transform: scaleX(calc(.7 + var(--effect, 0) * .6));
@@ -114,8 +134,9 @@
 .line-index { flex: none; font-size: .8em; font-variant-numeric: tabular-nums; opacity: calc(.65 + var(--effect, 0) * .35); }
 .line-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
+  .fold-row { transition: none; }
   .line-sidebar { --shift: 0px; }
-  .line-sidebar a::before, .line-sidebar li:has(~ li:not([hidden])) a::after { transform: none; }
+  .line-sidebar a::before, .line-sidebar li:has(~ li:not([inert])) a::after { transform: none; }
 }
 .directory { grid-area: directory; position: sticky; top: calc(var(--bar-height) + 1px); padding-top: 2.6rem; }
 .directory h1 { margin: 0; color: var(--ink); font-size: var(--heading); line-height: 1.2; }
@@ -139,6 +160,7 @@
 .stream {
   grid-area: stream;
   min-width: 0;
+  overflow-anchor: none;
   scroll-margin-top: calc(var(--bar-height) + 1px);
   border-inline: 1px solid var(--border);
   background: #fff;

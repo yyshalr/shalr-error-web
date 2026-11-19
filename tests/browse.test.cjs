@@ -118,6 +118,48 @@ test("filter changes take effect during liquid motion and honor reduced motion",
   await page.close();
 });
 
+test("posts and sidebar entries fold around their centers and pull the next row up", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  await page.goto(new URL("browse/index.html", home).href);
+  await page.evaluate(() => document.fonts.ready);
+  const measure = () => page.evaluate(() => ["#records", ".line-sidebar"].map(selector => {
+    const row = document.querySelector(selector + " .fold-row");
+    const clip = row.getBoundingClientRect();
+    const item = row.querySelector("article, a");
+    const content = item.getBoundingClientRect();
+    return {
+      height: clip.height, contentHeight: content.height,
+      topCrop: clip.top - content.top, bottomCrop: content.bottom - clip.bottom,
+      nextTop: row.nextElementSibling.getBoundingClientRect().top,
+      clips: ["clip", "hidden"].includes(getComputedStyle(row).overflowY),
+      visible: getComputedStyle(item).visibility === "visible",
+    };
+  }));
+  const initial = await measure();
+  const filters = page.getByRole("group", { name: "筛选事故记录" });
+  const secondCategory = await page.getByRole("article").nth(1).getAttribute("data-category");
+  await filters.getByRole("button", { name: secondCategory, exact: true }).evaluate(button => {
+    button.click();
+    for (const motion of document.getAnimations()) {
+      if (motion.transitionProperty !== "grid-template-rows") continue;
+      motion.pause();
+      motion.currentTime = motion.effect.getTiming().duration / 2;
+    }
+  });
+  const midway = await measure();
+  for (const [i, row] of midway.entries()) {
+    assert.ok(row.clips && row.visible && row.topCrop > 0 && Math.abs(row.topCrop - row.bottomCrop) < 1);
+    assert.equal(row.contentHeight, initial[i].contentHeight);
+    const released = initial[i].height - row.height;
+    assert.ok(row.height > 0 && released > 0);
+    assert.ok(Math.abs(initial[i].nextTop - row.nextTop - released) < 1);
+  }
+  await filters.getByRole("button", { name: "全部", exact: true }).click();
+  await page.waitForFunction(() => !document.getAnimations().some(m => m.transitionProperty === "grid-template-rows"));
+  assert.deepEqual(await measure(), initial);
+  await page.close();
+});
+
 test("posts and images retain the unfiltered width in every category", async () => {
   const page = await browser.newPage({ viewport: { width: 1597, height: 862 } });
   await page.goto(new URL("browse/index.html", home).href);

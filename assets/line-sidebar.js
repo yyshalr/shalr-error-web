@@ -20,7 +20,7 @@
     let nearest;
     let distance = Infinity;
     posts.forEach((post, i) => {
-      if (post.hidden) return;
+      if (post.closest("[inert]")) return;
       const gap = Math.abs(post.getBoundingClientRect().top - top);
       if (atEnd || gap < distance) {
         nearest = links[i];
