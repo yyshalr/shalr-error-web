@@ -16,7 +16,7 @@
 
 桌面从左到右依次是贴边的记录目录、帖子和分类筛选。窄屏把目录和筛选放在帖子上方。顶部「主页」返回视频封面。[浏览页源码](browse/index.html) · [响应式布局](assets/browse.css)
 
-- 左侧目录用思源黑体 Medium 显示单行标题，超长时显示省略号。点击可跳到对应帖子，滚动时刻度高亮离顶栏最近的记录。[目录交互](assets/line-sidebar.js) · [Line Sidebar 原组件](https://reactbits.dev/components/line-sidebar)
+- 左侧目录用思源黑体 Medium 显示单行标题，超长时显示省略号。点选标题后，页面加速滑向对应帖子，再减速停靠。开启「减少动态效果」时直接定位。滚动时刻度高亮离顶栏最近的记录。[目录交互](assets/line-sidebar.js) · [Line Sidebar 原组件](https://reactbits.dev/components/line-sidebar)
 - 两页共用「全部、小Linux、Live2D、网站/前端、硬件拆解、其他」六个筛选项。悬停出现胶囊背景，点选时播放液滴过渡。浏览页会把不匹配的帖子和目录项从上下向中线收起，下方内容随之上移，各分类的帖子保持等宽。[浏览页筛选](assets/browse.js) · [共用按钮动效](assets/category-motion.js)
 - 点击帖子会在原页弹出详情，主图下接该实验的「连锁反应」时间线，着色节点对应当前记录。点击关闭、遮罩或按 Esc 回到原位置。标题链接也能在新标签页打开完整的静态详情。
 

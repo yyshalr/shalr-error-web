@@ -258,6 +258,39 @@ test("the edge sidebar responds to pointer proximity and supports keyboard navig
   await page.close();
 });
 
+test("sidebar navigation scrolls through the feed and redirects to the last selected post", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 850 }, reducedMotion: "no-preference" });
+  await page.goto(new URL("browse/index.html", home).href);
+  await page.evaluate(() => document.fonts.ready);
+  const { farEnd, target } = await page.evaluate(() => {
+    const links = document.querySelectorAll(".line-sidebar a");
+    const nearer = links[1];
+    const farthest = links[links.length - 1];
+    const header = document.querySelector(".masthead").getBoundingClientRect().bottom;
+    const top = link => scrollY + document.querySelector(link.hash).getBoundingClientRect().top - header;
+    const nearY = top(nearer);
+    const farEnd = Math.min(top(farthest), document.documentElement.scrollHeight - innerHeight);
+    function redirect() {
+      if (scrollY <= nearY + 1) return;
+      removeEventListener("scroll", redirect);
+      window.redirectedAt = scrollY;
+      nearer.click();
+    }
+    addEventListener("scroll", redirect);
+    farthest.click();
+    return { farEnd, target: nearer.hash };
+  });
+  const redirectedAt = await (await page.waitForFunction(() => window.redirectedAt)).jsonValue();
+  assert.ok(redirectedAt < farEnd - 1, "the first click must pass through an intermediate position");
+  await page.waitForFunction(hash => {
+    const post = document.querySelector(hash).getBoundingClientRect();
+    const header = document.querySelector(".masthead").getBoundingClientRect();
+    return location.hash === hash && Math.abs(post.top - header.bottom) <= 1 &&
+      document.querySelector('.line-sidebar [aria-current="location"]')?.hash === hash;
+  }, target);
+  await page.close();
+});
+
 test("the current sidebar link follows the nearest visible post as the page scrolls", async () => {
   const page = await browser.newPage({ viewport: { width: 1597, height: 862 }, reducedMotion: "reduce" });
   await page.goto(new URL("browse/index.html", home).href);

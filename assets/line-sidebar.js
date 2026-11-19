@@ -8,6 +8,7 @@
   const proximity = links.map(() => 0);
   const current = links.map(() => 0);
   let frame = 0;
+  let scrollFrame = 0;
   let lastFrame = 0;
   let needsScrollSync = true;
   let activeLink;
@@ -61,6 +62,46 @@
   function reset() {
     proximity.fill(0);
     schedule();
+  }
+
+  function stopSlide() {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  }
+
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || reducedMotion.matches) return;
+
+    event.preventDefault();
+    stopSlide();
+    const from = scrollY;
+    // Let the browser set the fragment, focus and history, then animate from the original position.
+    location.assign(link.hash);
+    const distance = Math.abs(scrollY - from);
+    if (distance < 1) return;
+    scrollTo(0, from);
+
+    const post = posts[links.indexOf(link)];
+    const root = document.documentElement;
+    const duration = Math.min(520, 260 + distance * .12);
+    let started;
+    function slide(now) {
+      if (location.hash !== link.hash || post.closest("[inert]")) return;
+      started ??= now;
+      const t = reducedMotion.matches ? 1 : Math.min(1, (now - started) / duration);
+      // Peak speed one third of the way through the animation, then ease to a stop.
+      const eased = t * t * (6 - 8 * t + 3 * t * t);
+      const top = scrollY + post.getBoundingClientRect().top - masthead.offsetHeight;
+      const to = Math.min(top, root.scrollHeight - root.clientHeight);
+      scrollTo(0, from + (to - from) * eased);
+      scrollFrame = t < 1 ? requestAnimationFrame(slide) : 0;
+    }
+    scrollFrame = requestAnimationFrame(slide);
+  });
+  for (const type of ["wheel", "pointerdown", "keydown", "pagehide"]) {
+    window.addEventListener(type, stopSlide, { passive: true });
   }
 
   nav.addEventListener("pointermove", event => {
