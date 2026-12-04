@@ -1,5 +1,5 @@
 {
-  "name": "error-shalr",
+  "name": "shalr-error-web",
   "private": true,
   "scripts": {
     "dev": "vite",

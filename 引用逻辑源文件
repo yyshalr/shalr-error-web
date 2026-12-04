@@ -1,0 +1,94 @@
+---
+config:
+  flowchart:
+    curve: basis
+  themeVariables:
+    edgeLabelBackground: transparent
+---
+flowchart TB
+ subgraph page_flow["主页"]
+    direction TB
+        n5(["主界面"])
+        n7["pages one"]
+        n8["pages two<br>"]
+        n13["pages three<br>"]
+        n14["video"]
+        n22["分类"]
+        n21["卡片*5"]
+        n15["事故档案"]
+        n17["点击查看更多"]
+  end
+ subgraph content_data["内容与导入字段"]
+    direction TB
+        A(["导入vite"])
+        B["简介"]
+        image["图片"]
+        n3["标题"]
+        n4["始作俑者"]
+        m1["小t"]
+        m2["shalr"]
+        m3["小肥龙"]
+        n9["tag"]
+        n30["日期"]
+  end
+ subgraph s1["子页"]
+        n18["子页"]
+        n23["标题"]
+        n25["始作俑者"]
+        n26["分类"]
+        n27["简介"]
+        n28["日期"]
+        n29["图片"]
+  end
+ subgraph s2["详情页"]
+        n31["详情页"]
+        o23["标题"]
+        o25["始作俑者"]
+        o26["分类"]
+        o27["简介"]
+        o28["日期"]
+        o29["图片"]
+  end
+    n5 --> n7 & n8 & n13
+    n31 --> o23 & o25 & o26 & o27 & o28 & o29
+    n30 -->o28 
+    n9 --> o26
+    B --> o27
+    n3 --> o23
+    n4 --> m1 & m2 & m3
+    image --> o29
+    n4 --> o25
+    n7 --> n14 & n15
+    n8 --> n17 & n22 & n21
+    n17 --> n18
+    A --> B & image & n3 & n4 & n30
+    B --> n9 & n27
+    byte["网站引用逻辑"] ==> n5 & n18
+    byte L_byte_A_0@== <br> ==> A
+    n9 L_n9_n22_0@--> n22 & n26
+    image --> n21 & n29
+    n3 --> n21 & n23
+    n18 --> n23 & n25 & n26 & n27 & n28 & n29 & n31
+    n30 --> n21 & n28
+    n21 --> n31
+    n15 --> n18
+    n4 L_n4_n25_0@--> n25
+    byte --> n31
+
+    B@{ shape: rounded}
+    image@{ shape: rounded}
+    n3@{ shape: rounded}
+    n4@{ shape: rounded}
+    byte@{ shape: decision}
+    linkStyle 18 stroke:#424242,fill:none
+
+    L_B_n27_0@{ animation: slow } 
+    L_byte_n18_0@{ animation: none } 
+    L_byte_A_0@{ animation: fast } 
+    L_n9_n22_0@{ animation: slow } 
+    L_n9_n26_0@{ curve: natural, animation: slow } 
+    L_image_n29_0@{ animation: slow } 
+    L_n3_n23_0@{ animation: slow } 
+    L_n30_n28_0@{ animation: slow } 
+    L_n4_n25_0@{ animation: slow } 
+    L_n18_n31_0@{ curve: natural }
