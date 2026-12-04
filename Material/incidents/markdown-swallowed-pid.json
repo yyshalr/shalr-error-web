@@ -1,0 +1,40 @@
+{
+  "title": "Markdown 把 PID 吞了",
+  "author": "shalr",
+  "tag": "网站/前端",
+  "date": "2026-12-05",
+  "summary": "手工整理本机服务器指令时，普通 Markdown 正文中的 <PID> 被当作 HTML 标签，预览里消失了。同时部分命令没有围栏，渲染后挤成一行。通过代码块和行内代码修正后，文档重新变得可读。",
+  "image": {
+    "file": "markdown-swallowed-pid-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "Markdown 把 PID 吞了"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "手工整理：用户参考其他 Markdown 文档制作服务器操作说明。",
+      "image": "markdown-swallowed-pid-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "命令挤成一行：普通段落没有保留终端命令的换行。",
+      "image": "markdown-swallowed-pid-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "占位符消失：预览将正文中的尖括号 PID 识别为标签。",
+      "image": "markdown-swallowed-pid-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "修正语法：使用 Bash 围栏、行内反引号和正确标题层级。",
+      "image": "markdown-swallowed-pid-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "文档归档：检查渲染效果后提交到 GitHub。",
+      "image": "markdown-swallowed-pid-timeline-5.png"
+    }
+  ]
+}

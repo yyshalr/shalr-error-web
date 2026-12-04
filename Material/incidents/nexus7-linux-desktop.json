@@ -1,0 +1,40 @@
+{
+  "title": "旧平板有了 Linux，却不像平板了",
+  "author": "shalr",
+  "tag": "其他",
+  "date": "2026-11-25",
+  "summary": "Nexus 7 被用于轻量 Linux 实验。启动成功后，触控却更接近模拟鼠标，桌面应用响应慢，甚至打开实验室官网也卡顿。能启动系统并不等于设备已经适合日常使用。",
+  "image": {
+    "file": "nexus7-linux-desktop-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "旧平板有了 Linux，却不像平板了"
+  },
+  "timeline": [
+    {
+      "label": "2026-11-25",
+      "text": "提出目标：希望让旧 Nexus 7 运行 Linux，替代原有 Android。",
+      "image": "nexus7-linux-desktop-timeline-1.png"
+    },
+    {
+      "label": "2026-11-25",
+      "text": "启动困难：早期出现黑屏，一度无法判断桌面是否可用。",
+      "image": "nexus7-linux-desktop-timeline-2.png"
+    },
+    {
+      "label": "2026-11-25",
+      "text": "系统启动：随后启动成功，开始尝试实际桌面操作。",
+      "image": "nexus7-linux-desktop-timeline-3.png"
+    },
+    {
+      "label": "2026-11-25",
+      "text": "体验不佳：触控模拟鼠标，打开应用和网页的响应不理想。",
+      "image": "nexus7-linux-desktop-timeline-4.png"
+    },
+    {
+      "label": "2026-11-25",
+      "text": "验收未过：用户认为轻量 Linux 桌面仍不适合该平板的日常交互。",
+      "image": "nexus7-linux-desktop-timeline-5.png"
+    }
+  ]
+}

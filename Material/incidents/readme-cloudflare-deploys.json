@@ -1,0 +1,40 @@
+{
+  "title": "改个 README，Cloudflare 跟着上班",
+  "author": "shalr",
+  "tag": "网站/前端",
+  "date": "2026-12-05",
+  "summary": "官网文档整理期间，目录树和 README 被多次提交。Cloudflare Pages 自动部署随每次推送触发，截图中约十六分钟内出现六次成功生产部署。文档 QA 不需要每次都召唤一次生产环境。",
+  "image": {
+    "file": "readme-cloudflare-deploys-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "改个 README，Cloudflare 跟着上班"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "首次部署：目录迁移和仓库整理完成，生产部署成功。",
+      "image": "readme-cloudflare-deploys-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "细节修改：调整 README 关联链接及设计源文件位置。",
+      "image": "readme-cloudflare-deploys-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "再次推送：目录树等文档细节继续修正并同步到 GitHub。",
+      "image": "readme-cloudflare-deploys-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "部署排队：控制台记录多次成功的自动生产部署。",
+      "image": "readme-cloudflare-deploys-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "流程复盘：以后先本地预览、集中 QA，再统一推送。",
+      "image": "readme-cloudflare-deploys-timeline-5.png"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "一条脚本把自己的输入吃掉了",
+  "author": "小t",
+  "tag": "其他",
+  "date": "2026-12-05",
+  "summary": "为排查邮箱认证，小 t 给出一段使用 heredoc 的 Python 脚本，却又在脚本中调用 input()。标准输入已经被用于读取代码，交互读取随即触发 EOFError。还没碰到邮箱服务器，脚本先把自己绊倒了。",
+  "image": {
+    "file": "heredoc-ate-stdin-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "一条脚本把自己的输入吃掉了"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "准备测试：计划直接连接 IMAP，分辨网络与认证故障。",
+      "image": "heredoc-ate-stdin-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "输入冲突：使用 python3 - 配合 heredoc，代码与交互争用标准输入。",
+      "image": "heredoc-ate-stdin-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "EOFError：输入邮箱时脚本终止，未能进行认证。",
+      "image": "heredoc-ate-stdin-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "更换入口：改用 python3 -c 传入代码，交互输入保留在终端。",
+      "image": "heredoc-ate-stdin-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "继续调查：修正后的脚本能够建立 TLS 并获取服务器认证结果。",
+      "image": "heredoc-ate-stdin-timeline-5.png"
+    }
+  ]
+}

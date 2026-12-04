@@ -163,7 +163,7 @@ def import_post(source, slug, root=ROOT):
             title = value(fields, "标题")
             summary = value(fields, "简介")
             tag = value(fields, "tag")
-            tag = "其他" if tag == "其它" else tag
+            tag = "其他" if tag == "其它" else ("小Linux" if re.fullmatch(r"小\s+Linux", tag) else tag)
             author = value(fields, "始作俑者")
             if tag not in CATEGORIES or author not in ("小肥龙", "shalr", "小t"):
                 raise ValueError("tag 或始作俑者须从许可中的选项选择一个")

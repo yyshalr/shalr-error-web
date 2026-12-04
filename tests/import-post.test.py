@@ -72,7 +72,9 @@ class PermitImport(unittest.TestCase):
         self.assertEqual(len(list(self.images.iterdir())), 3)
 
     def test_untouched_optional_timeline(self):
+        self.tail[1] = ("小 Linux", None)
         record = self.read([("日期 / 点击输入文本 / (图片:(记得点嵌入!!!!!)", None)])
+        self.assertEqual(record["tag"], "小Linux")
         self.assertNotIn("timeline", record)
         self.assertEqual(len(list(self.images.iterdir())), 1)
 

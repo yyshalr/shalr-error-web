@@ -64,72 +64,142 @@
         </div>
         <div class="accordion-gallery" id="incident-list" role="region" aria-label="事故记录">
           <!-- records:start -->
-          <article class="gallery-panel" data-category="硬件拆解">
-            <img src="assets/images/fracture.webp" alt="桌面窗口里，反应堆的承板和白色方块散落一地" width="640" height="360" loading="lazy">
-            <a class="gallery-toggle record-link" href="browse/incidents/fracture/index.html" aria-labelledby="fracture-title"></a>
+          <article class="gallery-panel" data-category="网站/前端">
+            <img src="assets/images/git-origin-proxy-cover.png" alt="明明改了 origin，怎么还是代理？" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/git-origin-proxy/index.html" aria-labelledby="git-origin-proxy-title"></a>
             <div class="gallery-caption">
-              <h3 id="fracture-title">只把升程加了两毫米</h3>
-              <div id="fracture-detail">
-                <p>保存，热更新，方块重新升起。片刻之后，一整排承板开始松动。</p>
+              <h3 id="git-origin-proxy-title">明明改了 origin，怎么还是代理？</h3>
+              <div id="git-origin-proxy-detail">
+                <p>整理实验室官网仓库时，Git 推送突然要求向 gh-proxy.com 提供用户名。修改 origin 后，提示仍然出现。最终将 Git 配置修复任务交给 Gemini，后续官网成功推送并部署。代理重写的具体配置来源未在本次记录中确认。</p>
                 <div class="gallery-meta">
-                  <p class="record-meta"><span>#硬件拆解</span></p>
-                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
+                  <p class="record-meta"><span>#网站/前端</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
                 </div>
               </div>
             </div>
           </article>
           <article class="gallery-panel" data-category="其他">
-            <img src="assets/images/forest.webp" alt="林间树影下，两位女孩身旁围着几只猫" width="640" height="360" loading="lazy">
-            <a class="gallery-toggle record-link" href="browse/incidents/forest/index.html" aria-labelledby="forest-title"></a>
+            <img src="assets/images/heredoc-ate-stdin-cover.png" alt="一条脚本把自己的输入吃掉了" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/heredoc-ate-stdin/index.html" aria-labelledby="heredoc-ate-stdin-title"></a>
             <div class="gallery-caption">
-              <h3 id="forest-title">树影比风早到了一帧</h3>
-              <div id="forest-detail">
-                <p>试着把风声往前挪一点。对齐第一片叶子时，才发现猫已经醒了。</p>
+              <h3 id="heredoc-ate-stdin-title">一条脚本把自己的输入吃掉了</h3>
+              <div id="heredoc-ate-stdin-detail">
+                <p>为排查邮箱认证，小 t 给出一段使用 heredoc 的 Python 脚本，却又在脚本中调用 input()。标准输入已经被用于读取代码，交互读取随即触发 EOFError。还没碰到邮箱服务器，脚本先把自己绊倒了。</p>
                 <div class="gallery-meta">
                   <p class="record-meta"><span>#其他</span></p>
-                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="gallery-panel" data-category="小Linux">
-            <img src="assets/images/terminal.webp" alt="方块阵列前的终端显示 K17 的检查结果，正等待输入密码" width="640" height="360" loading="lazy">
-            <a class="gallery-toggle record-link" href="browse/incidents/k17/index.html" aria-labelledby="k17-title"></a>
-            <div class="gallery-caption">
-              <h3 id="k17-title">K17 卡在了半空</h3>
-              <div id="k17-detail">
-                <p>四周的方块还在升降。镜头倒回来，停在唯一没跟上节拍的那一块。</p>
-                <div class="gallery-meta">
-                  <p class="record-meta"><span>#小Linux</span></p>
-                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="gallery-panel" data-category="Live2D">
-            <img src="assets/images/standby.webp" alt="趴在桌边的蓝眼角色，正把手放在像素小装置上" width="640" height="360" loading="lazy">
-            <a class="gallery-toggle record-link" href="browse/incidents/standby/index.html" aria-labelledby="standby-title"></a>
-            <div class="gallery-caption">
-              <h3 id="standby-title">待机画面里，谁眨了两次眼？</h3>
-              <div id="standby-detail">
-                <p>把首尾两帧并排放好，逐格检查那个总在循环接缝处出现的小动作。</p>
-                <div class="gallery-meta">
-                  <p class="record-meta"><span>#Live2D</span></p>
-                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
                 </div>
               </div>
             </div>
           </article>
           <article class="gallery-panel" data-category="网站/前端">
-            <img src="assets/images/restore.webp" alt="散开的白色方块与承板正在回到原位" width="960" height="540" loading="lazy">
-            <a class="gallery-toggle record-link" href="browse/incidents/restore/index.html" aria-labelledby="restore-title"></a>
+            <img src="assets/images/markdown-swallowed-pid-cover.png" alt="Markdown 把 PID 吞了" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/markdown-swallowed-pid/index.html" aria-labelledby="markdown-swallowed-pid-title"></a>
             <div class="gallery-caption">
-              <h3 id="restore-title">回车之后，碎片归位</h3>
-              <div id="restore-detail">
-                <p>回车执行恢复。碎片错峰归位，镜头重新接上开场的航线。</p>
+              <h3 id="markdown-swallowed-pid-title">Markdown 把 PID 吞了</h3>
+              <div id="markdown-swallowed-pid-detail">
+                <p>手工整理本机服务器指令时，普通 Markdown 正文中的 &lt;PID&gt; 被当作 HTML 标签，预览里消失了。同时部分命令没有围栏，渲染后挤成一行。通过代码块和行内代码修正后，文档重新变得可读。</p>
                 <div class="gallery-meta">
                   <p class="record-meta"><span>#网站/前端</span></p>
-                  <time class="record-stamp" datetime="2026-11-19">2026.11.19</time>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="其他">
+            <img src="assets/images/qq-uppercase-mail-cover.png" alt="QQ太高了：两个大写字母引发的邮件事故" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/qq-uppercase-mail/index.html" aria-labelledby="qq-uppercase-mail-title"></a>
+            <div class="gallery-caption">
+              <h3 id="qq-uppercase-mail-title">QQ太高了：两个大写字母引发的邮件事故</h3>
+              <div id="qq-uppercase-mail-detail">
+                <p>Mac 邮件一直提示无法验证 QQ 邮箱账户。端口连通、TLS 握手正常，授权码也能成功认证。最后真正让客户端登录成功的操作，是把邮箱后缀的 QQ 改成 qq。一次本可以很短的配置，绕到了 IMAP 协议层。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#其他</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="网站/前端">
+            <img src="assets/images/readme-cloudflare-deploys-cover.png" alt="改个 README，Cloudflare 跟着上班" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/readme-cloudflare-deploys/index.html" aria-labelledby="readme-cloudflare-deploys-title"></a>
+            <div class="gallery-caption">
+              <h3 id="readme-cloudflare-deploys-title">改个 README，Cloudflare 跟着上班</h3>
+              <div id="readme-cloudflare-deploys-detail">
+                <p>官网文档整理期间，目录树和 README 被多次提交。Cloudflare Pages 自动部署随每次推送触发，截图中约十六分钟内出现六次成功生产部署。文档 QA 不需要每次都召唤一次生产环境。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#网站/前端</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="网站/前端">
+            <img src="assets/images/unrelated-git-branches-cover.png" alt="两个分支，竟然没有共同祖先" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/unrelated-git-branches/index.html" aria-labelledby="unrelated-git-branches-title"></a>
+            <div class="gallery-caption">
+              <h3 id="unrelated-git-branches-title">两个分支，竟然没有共同祖先</h3>
+              <div id="unrelated-git-branches-detail">
+                <p>官网仓库本地同时存在 main 和 master，最新提交在 master，而远端发布分支是 main。Git 拒绝直接合并无关历史。一次普通的 README 更新，顺便变成了 Git 分支实践课。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#网站/前端</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="其他">
+            <img src="assets/images/xiaot-dance-stray-frame-cover.png" alt="小 t 的舞步里藏着一帧废帧" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/xiaot-dance-stray-frame/index.html" aria-labelledby="xiaot-dance-stray-frame-title"></a>
+            <div class="gallery-caption">
+              <h3 id="xiaot-dance-stray-frame-title">小 t 的舞步里藏着一帧废帧</h3>
+              <div id="xiaot-dance-stray-frame-detail">
+                <p>《白金ディスコ × 小 t》的代码动画在节拍与场景衔接中出现卡顿、瞬移及废帧问题。通过 HTML 审片台定位、反复 QA 和修改，最终移除一处废弃帧后进入可定稿状态。本帖日期为回顾整理日期，原始事故具体日期未核实。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#其他</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="网站/前端">
+            <img src="assets/images/xmind-web-to-manual-cover.png" alt="蜘蛛网被重构成说明书" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/xmind-web-to-manual/index.html" aria-labelledby="xmind-web-to-manual-title"></a>
+            <div class="gallery-caption">
+              <h3 id="xmind-web-to-manual-title">蜘蛛网被重构成说明书</h3>
+              <div id="xmind-web-to-manual-detail">
+                <p>opus 最初的 XMind 用大量连线展示素材、字段与页面之间的引用。Codex 重构后的四张画布将规则改为分类文字，视觉上更整齐，却不再适合用户沿着连线理解数据流。美化和可读性并不是同一个目标。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#网站/前端</span></p>
+                  <time class="record-stamp" datetime="2026-12-05">2026.12.05</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="其他">
+            <img src="assets/images/nexus7-linux-desktop-cover.png" alt="旧平板有了 Linux，却不像平板了" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/nexus7-linux-desktop/index.html" aria-labelledby="nexus7-linux-desktop-title"></a>
+            <div class="gallery-caption">
+              <h3 id="nexus7-linux-desktop-title">旧平板有了 Linux，却不像平板了</h3>
+              <div id="nexus7-linux-desktop-detail">
+                <p>Nexus 7 被用于轻量 Linux 实验。启动成功后，触控却更接近模拟鼠标，桌面应用响应慢，甚至打开实验室官网也卡顿。能启动系统并不等于设备已经适合日常使用。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#其他</span></p>
+                  <time class="record-stamp" datetime="2026-11-25">2026.11.25</time>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-panel" data-category="小Linux">
+            <img src="assets/images/mini-linux-shield-off-cover.png" alt="小 Linux 的屏蔽框终于下班了" width="1200" height="660" loading="lazy">
+            <a class="gallery-toggle record-link" href="browse/incidents/mini-linux-shield-off/index.html" aria-labelledby="mini-linux-shield-off-title"></a>
+            <div class="gallery-caption">
+              <h3 id="mini-linux-shield-off-title">小 Linux 的屏蔽框终于下班了</h3>
+              <div id="mini-linux-shield-off-detail">
+                <p>研究随身 WiFi 板卡时，原厂屏蔽框反复妨碍观察走线与硬件调查。用户最终拆掉屏蔽框，目视发现局部掉漆，但当时观察到该处没有走线。此记录仅描述拆解经过，不代表已经验证所有硬件功能。</p>
+                <div class="gallery-meta">
+                  <p class="record-meta"><span>#小Linux</span></p>
+                  <time class="record-stamp" datetime="2026-11-15">2026.11.15</time>
                 </div>
               </div>
             </div>

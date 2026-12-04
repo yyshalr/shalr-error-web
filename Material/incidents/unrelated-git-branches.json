@@ -1,0 +1,40 @@
+{
+  "title": "两个分支，竟然没有共同祖先",
+  "author": "小肥龙",
+  "tag": "网站/前端",
+  "date": "2026-12-05",
+  "summary": "官网仓库本地同时存在 main 和 master，最新提交在 master，而远端发布分支是 main。Git 拒绝直接合并无关历史。一次普通的 README 更新，顺便变成了 Git 分支实践课。",
+  "image": {
+    "file": "unrelated-git-branches-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "两个分支，竟然没有共同祖先"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "没有上游：master 执行 git push 时提示未设置远程跟踪分支。",
+      "image": "unrelated-git-branches-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "发现分支：git branch -a 显示本地 main、master 和 origin/main。",
+      "image": "unrelated-git-branches-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "历史分叉：提交图显示两条独立历史，普通合并被拒绝。",
+      "image": "unrelated-git-branches-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "允许合并：用户显式允许合并无关历史，并在编辑器保存合并说明。",
+      "image": "unrelated-git-branches-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "后续整理：交由 Gemini 统一分支与远程配置，官网之后成功部署。",
+      "image": "unrelated-git-branches-timeline-5.png"
+    }
+  ]
+}

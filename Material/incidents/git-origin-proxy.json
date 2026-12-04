@@ -1,0 +1,40 @@
+{
+  "title": "明明改了 origin，怎么还是代理？",
+  "author": "小肥龙",
+  "tag": "网站/前端",
+  "date": "2026-12-05",
+  "summary": "整理实验室官网仓库时，Git 推送突然要求向 gh-proxy.com 提供用户名。修改 origin 后，提示仍然出现。最终将 Git 配置修复任务交给 Gemini，后续官网成功推送并部署。代理重写的具体配置来源未在本次记录中确认。",
+  "image": {
+    "file": "git-origin-proxy-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "明明改了 origin，怎么还是代理？"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "推送受阻：Git 将认证请求指向第三方代理域名。",
+      "image": "git-origin-proxy-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "取消输入：没有在第三方认证提示中继续输入 GitHub 凭据。",
+      "image": "git-origin-proxy-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "检查地址：git remote -v 显示 fetch 与 push 均指向代理地址。",
+      "image": "git-origin-proxy-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "仍有异常：将 origin 改为官方地址后，推送依然提示代理认证。",
+      "image": "git-origin-proxy-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "交接修复：交由 Gemini 处理 Git 配置，后续生产部署成功；具体修复项未记录。",
+      "image": "git-origin-proxy-timeline-5.png"
+    }
+  ]
+}

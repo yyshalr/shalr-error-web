@@ -1,0 +1,40 @@
+{
+  "title": "QQ太高了：两个大写字母引发的邮件事故",
+  "author": "shalr",
+  "tag": "其他",
+  "date": "2026-12-05",
+  "summary": "Mac 邮件一直提示无法验证 QQ 邮箱账户。端口连通、TLS 握手正常，授权码也能成功认证。最后真正让客户端登录成功的操作，是把邮箱后缀的 QQ 改成 qq。一次本可以很短的配置，绕到了 IMAP 协议层。",
+  "image": {
+    "file": "qq-uppercase-mail-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "QQ太高了：两个大写字母引发的邮件事故"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "登录失败：邮件客户端拒绝验证账户，密码和授权码都试过了。",
+      "image": "qq-uppercase-mail-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "连接正常：检查 IMAP 993 与 SMTP 465，TCP 连接均成功。",
+      "image": "qq-uppercase-mail-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "协议取证：Python 认证测试显示服务器可建立 TLS 连接，但返回认证错误。",
+      "image": "qq-uppercase-mail-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "成功认证：修正输入处理并显式引用用户名后，IMAP 返回 Success login ok。",
+      "image": "qq-uppercase-mail-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "两个字母：把客户端邮箱后缀 QQ 改为 qq，登录成功。",
+      "image": "qq-uppercase-mail-timeline-5.png"
+    }
+  ]
+}

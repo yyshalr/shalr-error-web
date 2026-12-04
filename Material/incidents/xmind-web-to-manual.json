@@ -1,0 +1,40 @@
+{
+  "title": "蜘蛛网被重构成说明书",
+  "author": "小肥龙",
+  "tag": "网站/前端",
+  "date": "2026-12-05",
+  "summary": "opus 最初的 XMind 用大量连线展示素材、字段与页面之间的引用。Codex 重构后的四张画布将规则改为分类文字，视觉上更整齐，却不再适合用户沿着连线理解数据流。美化和可读性并不是同一个目标。",
+  "image": {
+    "file": "xmind-web-to-manual-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "蜘蛛网被重构成说明书"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "原始设计：用户用 XMind 绘制页面、素材与字段引用关系。",
+      "image": "xmind-web-to-manual-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "交给重构：Codex 将架构说明整理成四个区域。",
+      "image": "xmind-web-to-manual-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "视觉变整齐：首页引用、素材用途、JSON 与入库流程分别成组。",
+      "image": "xmind-web-to-manual-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "关系不直观：用户发现追踪引用需要重新阅读文字并在脑中连线。",
+      "image": "xmind-web-to-manual-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "保留经验：架构图应优先服务实际读者；结构化源码仍可供 Agent 读取。",
+      "image": "xmind-web-to-manual-timeline-5.png"
+    }
+  ]
+}

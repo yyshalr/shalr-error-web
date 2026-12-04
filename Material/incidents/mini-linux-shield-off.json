@@ -1,0 +1,40 @@
+{
+  "title": "小 Linux 的屏蔽框终于下班了",
+  "author": "shalr",
+  "tag": "小Linux",
+  "date": "2026-11-15",
+  "summary": "研究随身 WiFi 板卡时，原厂屏蔽框反复妨碍观察走线与硬件调查。用户最终拆掉屏蔽框，目视发现局部掉漆，但当时观察到该处没有走线。此记录仅描述拆解经过，不代表已经验证所有硬件功能。",
+  "image": {
+    "file": "mini-linux-shield-off-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "小 Linux 的屏蔽框终于下班了"
+  },
+  "timeline": [
+    {
+      "label": "2026-11-15",
+      "text": "硬件调查：尝试了解板卡按钮与底层连接关系。",
+      "image": "mini-linux-shield-off-timeline-1.png"
+    },
+    {
+      "label": "2026-11-15",
+      "text": "视野受阻：屏蔽框持续挡住需要观察的区域。",
+      "image": "mini-linux-shield-off-timeline-2.png"
+    },
+    {
+      "label": "2026-11-15",
+      "text": "拆除屏蔽：用户手动拆下屏蔽框，扩大可观察范围。",
+      "image": "mini-linux-shield-off-timeline-3.png"
+    },
+    {
+      "label": "2026-11-15",
+      "text": "观察表面：发现局部掉漆，用户当时判断该处没有走线。",
+      "image": "mini-linux-shield-off-timeline-4.png"
+    },
+    {
+      "label": "2026-11-15",
+      "text": "继续研究：后续研究仍需依据实物与测量结果，不能从外观推断所有功能正常。",
+      "image": "mini-linux-shield-off-timeline-5.png"
+    }
+  ]
+}

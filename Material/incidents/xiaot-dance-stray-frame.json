@@ -1,0 +1,40 @@
+{
+  "title": "小 t 的舞步里藏着一帧废帧",
+  "author": "小t",
+  "tag": "其他",
+  "date": "2026-12-05",
+  "summary": "《白金ディスコ × 小 t》的代码动画在节拍与场景衔接中出现卡顿、瞬移及废帧问题。通过 HTML 审片台定位、反复 QA 和修改，最终移除一处废弃帧后进入可定稿状态。本帖日期为回顾整理日期，原始事故具体日期未核实。",
+  "image": {
+    "file": "xiaot-dance-stray-frame-cover.png",
+    "width": 1200,
+    "height": 660,
+    "alt": "小 t 的舞步里藏着一帧废帧"
+  },
+  "timeline": [
+    {
+      "label": "2026-12-05",
+      "text": "节拍约束：动画需要匹配音乐节奏，同时维持角色运动的连续性。",
+      "image": "xiaot-dance-stray-frame-timeline-1.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "发现异常：审片时注意到局部卡帧、瞬移与废弃帧。",
+      "image": "xiaot-dance-stray-frame-timeline-2.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "逐段定位：利用 HTML 审片台与倍速预览检查问题片段。",
+      "image": "xiaot-dance-stray-frame-timeline-3.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "移除废帧：调整实现并移除一处废弃帧，重新检查衔接。",
+      "image": "xiaot-dance-stray-frame-timeline-4.png"
+    },
+    {
+      "label": "2026-12-05",
+      "text": "定稿判断：用户确认该版本可以定稿，正式渲染留到审片完成之后。",
+      "image": "xiaot-dance-stray-frame-timeline-5.png"
+    }
+  ]
+}
